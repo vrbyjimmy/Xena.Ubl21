@@ -21,7 +21,7 @@ The packages **Xena.Ubl21.Tdd.Vida**, **.Sk**, **.Om** and **.Uae** add the Pepp
 *   **Concise:** implicit conversions from values (`invoice.ID = "INV-1"`, `line.InvoicedQuantity = 2m`), lists ready to add to.
 *   **Fast:** generated readers and writers on `XmlReader` / `XmlWriter`, no reflection, no `XmlSerializer`.
 *   **Helpers:** an invoice made into a credit note and back (`Ubl21InvoiceHelper`, `Ubl21CreditNoteHelper`), any document read without knowing its type (`Ubl21Marshaller.ReadAny`).
-*   **Peppol Tax Data Documents:** the ViDA pilot, Slovak, Oman and UAE TDDs, read, written and validated by their schemas and their official Schematron rules (bundled).
+*   **Peppol Tax Data Documents:** the ViDA pilot, Slovak, Oman and UAE TDDs, built from a UBL invoice or credit note, read, written and validated by their schemas and their official Schematron rules (bundled).
 *   **Checked against** every example of the OASIS UBL 2.1 distribution and every UBL test file of ph-ubl: each one is read, written and compared with the original.
 
 ---
@@ -227,6 +227,50 @@ string xml = ViDATdd110Marshaller.TaxData().WriteToString(tdd);
 *   The code lists of a TDD are enums (`ViDATddReporterRole`, `UaeTddDocumentScope`…); `…Codes` converts them to and from their codes (`ViDATddReporterRole.Sender.Code()` is `C2`, `UaeTddCodes.DocumentScopeOf("IP")` is `InternationalPeppol`).
 *   Each TDD has its marshaller as UBL documents have theirs (`SkTdd10Marshaller.TaxData()`, `OmTdd10Marshaller.TaxData()`, `UaeTdd10Marshaller.TaxData()`), with the schemas of the TDD and of UBL 2.1 embedded (`…TddSchemas.Instance`).
 *   ViDA TDD 1.0.0 and 1.1.0 have their own classes, as their schemas differ (1.1.0 adds the required `TransmissionUUID`); the Slovak rules 1.0.0 and 1.1.0 share one schema, so do the Oman and the UAE rule sets.
+
+### Building a TDD of an invoice or credit note
+
+Each package has a builder that makes the TDD of a UBL 2.1 invoice or credit note, as the builders of phax do, for the current version of each TDD: ViDA pilot TDD 1.1.0, Slovak TDD 1.1.0, Oman TDD 1.0 and UAE TDD 1.0. The deprecated versions (ViDA 1.0.0, Slovak 1.0.0) are read, written and validated only.
+
+| Builder | Makes | Reported transaction |
+|---|---|---|
+| `ViDATdd110Builder` (`Xena.Ubl21.Tdd.Vida.Builders`) | ViDA pilot TDD 1.1.0 | `ViDATdd110ReportedTransactionBuilder`: the document, its parties, VAT breakdown, totals and lines; the UUID of the reported document by `ViDAInvoiceUuid` (seller VAT identifier, type, number, date) |
+| `SkTdd110Builder` (`Xena.Ubl21.Tdd.Sk.Builders`) | Slovak TDD 1.1.0 | `SkTdd110ReportedTransactionBuilder`: as ViDA, plus payment means (direct debit mandates), tax point date, buyer legal registration; the UUID of the seller's endpoint, type, number and date |
+| `OmTdd10Builder` (`Xena.Ubl21.Tdd.Om.Builders`) | Oman TDD 1.0 | `OmTdd10ReportedTransactionBuilder`: the header fields, the totals and the source document; `OmInvoiceUuid` makes the invoice UUID of Oman when the invoice has none |
+| `UaeTdd10Builder` (`Xena.Ubl21.Tdd.Uae.Builders`) | UAE TDD 1.0 | `UaeTdd10ReportedTransactionBuilder`: the header fields, the totals (BTAE-20 of the custom content too) and the source document |
+
+```csharp
+using Xena.Ubl21.Tdd.Builders;
+using Xena.Ubl21.Tdd.Vida;
+using Xena.Ubl21.Tdd.Vida.Builders;
+
+var invoice = Ubl21Marshaller.Invoice().Read("invoice.xml");
+var tdd = new ViDATdd110Builder
+{
+    TaxDataTypeCode = ViDATddTaxDataTypeCode.Submit,
+    DocumentScope = ViDATddDocumentScope.IntraCommunity,
+    ReporterRole = ViDATddReporterRole.Receiver,
+    TaxAuthorityId = "DK",
+    ReportingParty = PeppolParticipantId.WithDefaultScheme("9913:dk12345674"),
+    ReceivingParty = PeppolParticipantId.WithDefaultScheme("0242:tax-dk"),
+    ReportersRepresentative = PeppolParticipantId.WithDefaultScheme("0242:my-access-point"),
+}.WithReportedTransaction(t =>
+{
+    t.InitFromInvoice(invoice);                       // or InitFromCreditNote, or set each field
+    t.TransmissionUuid = "61fa4ea4-7d1e-42de-8c28-4ff6ffff1e73";
+}).BuildOrThrow();                                    // or Build(): null when a required field is missing
+
+TddValidationResult result = ViDATddRules.V110.Validate(tdd);
+string xml = ViDATdd110Marshaller.TaxData().WriteToString(tdd);
+```
+
+*   A builder checks the required fields first: `Build()` returns `null` and `BuildOrThrow()` throws a `TddBuildException` when one is missing or invalid. The messages go to the builder's `Log` (a `TddBuildLog`, whose listener can write them as they come); `IsEveryRequiredFieldSet(log)` checks without building.
+*   The parts (`WithReportedTransaction`, `AddDocumentLine`, `WithTaxTotalDocumentCurrency`, `AddAllowanceCharge`, `WithItem`…) are built by their own builders, which share the log of their parent; a part with a missing field is left out and logged.
+*   `PeppolParticipantId` is a Peppol participant identifier (`iso6523-actorid-upis::0242:000000`), checked as Peppol requires; the receiving party and the reporter's representative must be of the scheme `0242`.
+*   The header gets a random UUID and the current date and time; times are written with milliseconds at most, in UTC when they have no offset.
+*   As in phax, the ViDA builder writes no payment means and no tax point date of the reported document; the price base quantity of a ViDA line has no unit. The Oman builder also writes the buyer's tax scheme (`BuyerTaxSchemeId`, taken from the invoice), which the Oman rules 1.0.2 require.
+
+The tests build a TDD of every invoice and credit note of the phax tests and validate it by the rules of its version; the ViDA TDDs made of the source documents of the [OpenPeppol ViDA pilot testing](https://github.com/OpenPEPPOL/vida-pilot-testing) equal its sample TDDs.
 
 The tests read, write and compare every TDD test file of the four phax libraries and of [phive-rules](https://github.com/phax/phive-rules), and validate each by the rules of its version: the good ones without an error, the bad ones (`bad-ibr-tdd-36.xml`…) with the error of their name.
 
