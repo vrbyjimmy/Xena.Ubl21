@@ -302,6 +302,19 @@ public sealed class ViDATddBuilderTest
     }
 
     [TestMethod]
+    public void RoleChangedAfterTheTransaction()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, (string)Invoices().First()[0]));
+        var builder = Envelope(ViDATddReporterRole.Sender).WithReportedTransaction(t => t.InitFromInvoice(invoice).TransmissionUuid = TransmissionUuid);
+        builder.ReporterRole = ViDATddReporterRole.Receiver;
+        var log = new TddBuildLog();
+        Assert.IsFalse(builder.IsEveryRequiredFieldSet(log));
+        StringAssert.Contains(log.Messages.Single().Text, "built for another TaxDataTypeCode and ReporterRole");
+        builder.ReporterRole = ViDATddReporterRole.Sender;
+        Assert.IsTrue(builder.IsEveryRequiredFieldSet());
+    }
+
+    [TestMethod]
     public void ReportedTransactionNeedsTypeAndRole()
     {
         Assert.ThrowsExactly<InvalidOperationException>(() => new ViDATdd110Builder { ReporterRole = ViDATddReporterRole.Sender }.WithReportedTransaction(_ => { }));

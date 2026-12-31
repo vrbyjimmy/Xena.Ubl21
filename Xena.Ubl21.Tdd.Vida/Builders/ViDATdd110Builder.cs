@@ -33,6 +33,8 @@ public sealed class ViDATdd110Builder : TddBuilder<TaxDataType>
 
     private const string ErrorPrefix = "Error in Peppol ViDA pilot TDD 1.1.0 builder: ";
 
+    private object? _transactionBuiltFor;
+
     /// <summary>The profile of the builders of the parts of the reported document of the ViDA TDD 1.1.0.</summary>
     public static TddPartProfile PartProfile { get; } = new("Peppol ViDA pilot TDD 1.1.0", TaxCategoryIdRequired: false, ItemTaxCategoryRequired: false,
         TaxExemptionOfItemsAndAllowances: true, PaymentMandate: false);
@@ -119,6 +121,7 @@ public sealed class ViDATdd110Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the ReporterRole is set.");
         }
 
+        _transactionBuiltFor = (TaxDataTypeCode, ReporterRole);
         ReportedTransaction = BuildPart<ViDATdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code, role), configure, nameof(ReportedTransaction));
         return this;
     }
@@ -139,6 +142,11 @@ public sealed class ViDATdd110Builder : TddBuilder<TaxDataType>
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReceivingParty", ReceivingParty, "0242");
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReportersRepresentative", ReportersRepresentative, "0242");
         ok &= TddBuilderChecks.Required(log, ErrorPrefix, "ReportedTransaction", ReportedTransaction);
+        if (ReportedTransaction is not null && _transactionBuiltFor is not null && !Equals(_transactionBuiltFor, (TaxDataTypeCode, ReporterRole)))
+        {
+            log.Error(ErrorPrefix + "The ReportedTransaction was built for another TaxDataTypeCode and ReporterRole: build it again after changing them");
+            ok = false;
+        }
         return ok;
     }
 

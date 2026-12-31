@@ -31,6 +31,8 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
 
     private const string ErrorPrefix = "Error in Peppol UAE TDD 1.0 builder: ";
 
+    private object? _transactionBuiltFor;
+
     /// <summary>Makes a builder of the default customization and profile ID, issued now.</summary>
     public UaeTdd10Builder()
     {
@@ -90,6 +92,7 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the DocumentTypeCode is set.");
         }
 
+        _transactionBuiltFor = code;
         ReportedTransaction = BuildPart<UaeTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure, nameof(ReportedTransaction));
         return this;
     }
@@ -108,6 +111,11 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReceivingParty", ReceivingParty, "0242");
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReportersRepresentative", ReportersRepresentative, "0242");
         ok &= TddBuilderChecks.Required(log, ErrorPrefix, "ReportedTransaction", ReportedTransaction);
+        if (ReportedTransaction is not null && _transactionBuiltFor is not null && !Equals(_transactionBuiltFor, DocumentTypeCode))
+        {
+            log.Error(ErrorPrefix + "The ReportedTransaction was built for another DocumentTypeCode: build it again after changing them");
+            ok = false;
+        }
         return ok;
     }
 

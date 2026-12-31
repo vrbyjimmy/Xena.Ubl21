@@ -33,6 +33,8 @@ public sealed class SkTdd110Builder : TddBuilder<TaxDataType>
 
     private const string ErrorPrefix = "Error in Peppol SK TDD 1.1.0 builder: ";
 
+    private object? _transactionBuiltFor;
+
     /// <summary>The profile of the builders of the parts of the reported document of the Slovak TDD 1.1.0.</summary>
     public static TddPartProfile PartProfile { get; } = new("Peppol SK TDD 1.1.0", TaxCategoryIdRequired: true, ItemTaxCategoryRequired: true,
         TaxExemptionOfItemsAndAllowances: false, PaymentMandate: true);
@@ -113,6 +115,7 @@ public sealed class SkTdd110Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the TaxDataTypeCode is set.");
         }
 
+        _transactionBuiltFor = code;
         ReportedTransaction = BuildPart<SkTdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure, nameof(ReportedTransaction));
         return this;
     }
@@ -133,6 +136,11 @@ public sealed class SkTdd110Builder : TddBuilder<TaxDataType>
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReceivingParty", ReceivingParty, "0242");
         ok &= TddBuilderChecks.CheckParticipant(log, ErrorPrefix, "ReportersRepresentative", ReportersRepresentative, "0242");
         ok &= TddBuilderChecks.Required(log, ErrorPrefix, "ReportedTransaction", ReportedTransaction);
+        if (ReportedTransaction is not null && _transactionBuiltFor is not null && !Equals(_transactionBuiltFor, TaxDataTypeCode))
+        {
+            log.Error(ErrorPrefix + "The ReportedTransaction was built for another TaxDataTypeCode: build it again after changing them");
+            ok = false;
+        }
         return ok;
     }
 
