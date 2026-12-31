@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Xena.Ubl21\Xena.Ubl21.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.CodeLists\Xena.Ubl21.CodeLists.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Examples\Xena.Ubl21.Examples.csproj" />
   </ItemGroup>
 
   <ItemGroup>
