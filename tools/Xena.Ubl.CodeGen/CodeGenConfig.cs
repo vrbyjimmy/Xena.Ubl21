@@ -36,6 +36,9 @@ internal sealed class CodeGenConfig
     /// <summary>The path of a document schema as the runtime loads it, with {0} for the file name (e.g. maindoc/{0}).</summary>
     public string DocumentSchemaPath { get; set; } = "{0}";
 
+    /// <summary>The code lists to make (none if null).</summary>
+    public CodeListConfig? CodeLists { get; set; }
+
     /// <summary>The header comment of every file written.</summary>
     public string Header { get; set; } = string.Empty;
 }

@@ -17,6 +17,11 @@ var config = JsonSerializer.Deserialize<CodeGenConfig>(File.ReadAllText(configPa
 var schemaDir = Path.GetFullPath(Path.Combine(baseDir, config.SchemaDirectory));
 var outputDir = Path.GetFullPath(Path.Combine(baseDir, config.OutputDirectory));
 
+if (config.CodeLists is not null)
+{
+    return new CodeListGenerator(config.CodeLists, baseDir, config.Header).Run();
+}
+
 var set = new XmlSchemaSet { XmlResolver = new XmlUrlResolver() };
 var errors = new List<string>();
 set.ValidationEventHandler += (_, e) => errors.Add($"{e.Severity}: {e.Message} ({e.Exception?.SourceUri}:{e.Exception?.LineNumber})");

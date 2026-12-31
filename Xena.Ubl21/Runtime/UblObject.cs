@@ -55,7 +55,11 @@ public abstract class UblObject : IEquatable<UblObject>
                 case XmlNodeType.SignificantWhitespace:
                     if (IsMixed)
                     {
-                        ReadMixedText(reader.Value);
+                        // Whitespace between the elements of a mixed content is layout, not text: left out (the writer indents)
+                        if (!string.IsNullOrWhiteSpace(reader.Value))
+                        {
+                            ReadMixedText(reader.Value);
+                        }
                     }
                     else
                     {
@@ -97,10 +101,7 @@ public abstract class UblObject : IEquatable<UblObject>
         {
             if (declaredPrefix.Length == 0)
             {
-                if (prefix != string.Empty)
-                {
-                    writer.WriteAttributeString("xmlns", uri);
-                }
+                writer.WriteAttributeString("xmlns", uri);
             }
             else if (declaredPrefix != prefix)
             {
