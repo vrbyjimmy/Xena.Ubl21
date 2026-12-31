@@ -48,7 +48,7 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
     /// <summary>The issue date of the TDD (today by default).</summary>
     public DateOnly? IssueDate { get; set; }
 
-    /// <summary>The issue time of the TDD, with its offset (now by default). Written with milliseconds at most, UTC if it has no offset.</summary>
+    /// <summary>The issue time of the TDD, with its offset (now by default). Written with milliseconds at most.</summary>
     public XmlOffsetTime? IssueTime { get; set; }
 
     /// <summary>The type of the TDD (submit, resubmit, withdraw, failed).</summary>
@@ -125,7 +125,7 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
         CustomizationID = new CustomizationIDType(CustomizationId!),
         ProfileID = new ProfileIDType(ProfileId!),
         IssueDate = new IssueDateType(IssueDate!.Value),
-        IssueTime = new IssueTimeType(TddBuilderChecks.WithMillisAndOffset(IssueTime)!.Value),
+        IssueTime = new IssueTimeType(TddBuilderChecks.WithMillis(IssueTime)!.Value),
         DocumentTypeCode = new TaxDataDocumentTypeCodeType(DocumentTypeCode!.Value.Code()),
         DocumentScope = new TaxDataDocumentScopeType(DocumentScope!.Value.Code()),
         ReporterRole = new TaxDataDocumentReporterRoleType(ReporterRole!.Value.Code()),

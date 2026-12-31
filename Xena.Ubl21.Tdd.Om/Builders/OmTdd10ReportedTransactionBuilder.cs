@@ -25,7 +25,7 @@ public sealed class OmTdd10ReportedTransactionBuilder : TddBuilder<ReportedTrans
     /// <summary>The date the reported document was received.</summary>
     public DateOnly? ReceivedDate { get; set; }
 
-    /// <summary>The time the reported document was received. Written with milliseconds at most, UTC if it has no offset.</summary>
+    /// <summary>The time the reported document was received. Written with milliseconds at most.</summary>
     public XmlOffsetTime? ReceivedTime { get; set; }
 
     /// <summary>The customization ID of the reported document.</summary>
@@ -43,7 +43,7 @@ public sealed class OmTdd10ReportedTransactionBuilder : TddBuilder<ReportedTrans
     /// <summary>The issue date of the reported document.</summary>
     public DateOnly? IssueDate { get; set; }
 
-    /// <summary>The issue time of the reported document; optional. Written with milliseconds at most, UTC if it has no offset.</summary>
+    /// <summary>The issue time of the reported document; optional. Written with milliseconds at most.</summary>
     public XmlOffsetTime? IssueTime { get; set; }
 
     /// <summary>The type code of the reported document (as <c>380</c>).</summary>
@@ -205,7 +205,7 @@ public sealed class OmTdd10ReportedTransactionBuilder : TddBuilder<ReportedTrans
         }
 
         result.IssueDate = new IssueDateType(ReceivedDate!.Value);
-        result.IssueTime = new IssueTimeType(TddBuilderChecks.WithMillisAndOffset(ReceivedTime)!.Value);
+        result.IssueTime = new IssueTimeType(TddBuilderChecks.WithMillis(ReceivedTime)!.Value);
 
         var document = new ReportedDocumentType
         {
@@ -217,7 +217,7 @@ public sealed class OmTdd10ReportedTransactionBuilder : TddBuilder<ReportedTrans
             DocumentTypeCode = new ReferencedDocumentTypeCodeType(DocumentTypeCode!),
             DocumentCurrencyCode = new DocumentCurrencyCodeType(DocumentCurrencyCode!),
         };
-        if (TddBuilderChecks.WithMillisAndOffset(IssueTime) is { } issueTime)
+        if (TddBuilderChecks.WithMillis(IssueTime) is { } issueTime)
         {
             document.IssueTime = new IssueTimeType(issueTime);
         }

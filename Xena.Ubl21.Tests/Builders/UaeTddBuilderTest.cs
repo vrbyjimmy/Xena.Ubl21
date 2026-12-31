@@ -272,6 +272,19 @@ public sealed class UaeTddBuilderTest
             .Select(f => new object[] { f });
 
     [TestMethod]
+    public void LocalIssueTimeStaysLocal()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "billing/inv/Standard tax invoice.xml"));
+        invoice.IssueTime = new IssueTimeType(new XmlOffsetTime(new TimeOnly(10, 0, 0, 123, 456)));
+        var tdd = Header(UaeTddDocumentTypeCode.Submit).WithReportedTransaction(t =>
+        {
+            t.TransportHeaderId = "my-sbdh-uuid-12345678";
+            t.InitFromInvoice(invoice);
+        }).BuildOrThrow();
+        Assert.AreEqual(new XmlOffsetTime(new TimeOnly(10, 0, 0, 123)), tdd.ReportedTransaction[0].ReportedDocument!.IssueTime!.Value);
+    }
+
+    [TestMethod]
     public void ParticipantSchemeIgnoresCase()
     {
         Assert.IsNull(PeppolParticipantId.Create("ISO6523-ACTORID-UPIS", "abc"));

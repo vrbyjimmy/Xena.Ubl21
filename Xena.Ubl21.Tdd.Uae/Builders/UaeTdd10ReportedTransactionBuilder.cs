@@ -52,7 +52,7 @@ public sealed class UaeTdd10ReportedTransactionBuilder : TddBuilder<ReportedTran
     /// <summary>The issue date of the reported document.</summary>
     public DateOnly? IssueDate { get; set; }
 
-    /// <summary>The issue time of the reported document; optional. Written with milliseconds at most, UTC if it has no offset.</summary>
+    /// <summary>The issue time of the reported document; optional. Written with milliseconds at most.</summary>
     public XmlOffsetTime? IssueTime { get; set; }
 
     /// <summary>The type code of the reported document (as <c>380</c>).</summary>
@@ -386,7 +386,7 @@ public sealed class UaeTdd10ReportedTransactionBuilder : TddBuilder<ReportedTran
             document.IssueDate = new IssueDateType(issueDate);
         }
 
-        if (TddBuilderChecks.WithMillisAndOffset(IssueTime) is { } issueTime)
+        if (TddBuilderChecks.WithMillis(IssueTime) is { } issueTime)
         {
             document.IssueTime = new IssueTimeType(issueTime);
         }

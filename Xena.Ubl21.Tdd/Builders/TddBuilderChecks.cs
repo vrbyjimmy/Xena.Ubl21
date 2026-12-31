@@ -74,9 +74,9 @@ public static class TddBuilderChecks
     }
 
     /// <summary>
-    /// A time as the XML schema takes it: milliseconds at most, and with its offset (UTC when it has none, as the TDD needs a time zone).
+    /// A time as the XML schema takes it: milliseconds at most, its offset kept (none when it has none).
     /// </summary>
-    public static XmlOffsetTime? WithMillisAndOffset(XmlOffsetTime? time)
+    public static XmlOffsetTime? WithMillis(XmlOffsetTime? time)
     {
         if (time is not { } t)
         {
@@ -84,10 +84,11 @@ public static class TddBuilderChecks
         }
 
         var ticks = t.Time.Ticks - (t.Time.Ticks % TimeSpan.TicksPerMillisecond);
-        return new XmlOffsetTime(new TimeOnly(ticks), t.Offset ?? TimeSpan.Zero);
+        // the offset is kept, also when there is none: a local time of the source document is not made UTC
+        return new XmlOffsetTime(new TimeOnly(ticks), t.Offset);
     }
 
-    /// <summary>The time of a date and time, as <see cref="WithMillisAndOffset"/>.</summary>
+    /// <summary>The time of a date and time, as <see cref="WithMillis"/>.</summary>
     public static XmlOffsetTime TimeOf(DateTimeOffset dateTime) =>
-        WithMillisAndOffset(new XmlOffsetTime(TimeOnly.FromTimeSpan(dateTime.TimeOfDay), dateTime.Offset))!.Value;
+        WithMillis(new XmlOffsetTime(TimeOnly.FromTimeSpan(dateTime.TimeOfDay), dateTime.Offset))!.Value;
 }
