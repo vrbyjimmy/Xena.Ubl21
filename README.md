@@ -1,4 +1,4 @@
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0) [![NuGet: Xena.Ubl21](https://img.shields.io/nuget/v/Xena.Ubl21?label=Xena.Ubl21)](https://www.nuget.org/packages/Xena.Ubl21) [![NuGet: Xena.Ubl21.CodeLists](https://img.shields.io/nuget/v/Xena.Ubl21.CodeLists?label=Xena.Ubl21.CodeLists)](https://www.nuget.org/packages/Xena.Ubl21.CodeLists)
 
 # Xena.Ubl21
 
