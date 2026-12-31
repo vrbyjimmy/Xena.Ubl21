@@ -123,4 +123,13 @@ public sealed class TddRulesTest
         Assert.AreEqual(0, Ubl21DocumentTypes.Invoice.Imports.Count);
         Assert.AreEqual("xena-schema://tdd-sk/Peppol-Slovak%20Republic-TDD.xsd", SkTdd10DocumentTypes.TaxData.Schema.AbsoluteUri);
     }
+
+    [TestMethod]
+    public void ValidateStringIgnoresTheDeclaredEncoding()
+    {
+        var xml = File.ReadAllText(Path.Combine(Resources, "tdd/om/rules/1.0.2/simple.xml"));
+        xml = System.Text.RegularExpressions.Regex.Replace(xml, "^<\\?xml[^>]*\\?>", "<?xml version=\"1.0\" encoding=\"UTF-16\"?>");
+        StringAssert.StartsWith(xml, "<?xml version=\"1.0\" encoding=\"UTF-16\"?>");
+        Assert.IsTrue(OmTddRules.V102.ValidateString(xml).IsValid);
+    }
 }

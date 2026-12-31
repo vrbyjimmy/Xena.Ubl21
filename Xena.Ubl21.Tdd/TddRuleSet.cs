@@ -97,7 +97,8 @@ public sealed class TddRuleSet
     /// <param name="options">The options of the Schematron validation.</param>
     /// <param name="cancellationToken">Cancels the validation.</param>
     public TddValidationResult Validate(Stream xml, SchematronValidationOptions? options = null, CancellationToken cancellationToken = default) =>
-        ValidateAsync(xml, options, cancellationToken).GetAwaiter().GetResult();
+        // On the thread pool: no synchronization context of the caller (a UI thread) is waited for
+        Task.Run(() => ValidateAsync(xml, options, cancellationToken), cancellationToken).GetAwaiter().GetResult();
 
     /// <summary>Validates a TDD read from a file, see <see cref="Validate(Stream, SchematronValidationOptions?, CancellationToken)"/>.</summary>
     public TddValidationResult Validate(string path, SchematronValidationOptions? options = null, CancellationToken cancellationToken = default)
@@ -107,8 +108,23 @@ public sealed class TddRuleSet
     }
 
     /// <summary>Validates a TDD given as XML text, see <see cref="Validate(Stream, SchematronValidationOptions?, CancellationToken)"/>.</summary>
-    public TddValidationResult ValidateString(string xml, SchematronValidationOptions? options = null, CancellationToken cancellationToken = default) =>
-        Validate(new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xml)), options, cancellationToken);
+    public TddValidationResult ValidateString(string xml, SchematronValidationOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(xml);
+
+        // The text is already decoded: an encoding its XML declaration names is not applied again
+        var stream = new MemoryStream();
+        using (var reader = XmlReader.Create(new StringReader(xml), new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null }))
+        using (var writer = XmlWriter.Create(stream, new XmlWriterSettings { Encoding = new System.Text.UTF8Encoding(false) }))
+        {
+            // From the root element: the declaration of the text (and comments before the root) are left out
+            reader.MoveToContent();
+            writer.WriteNode(reader, true);
+        }
+
+        stream.Position = 0;
+        return Validate(stream, options, cancellationToken);
+    }
 
     /// <summary>Validates a TDD made in code: it is written (without the schema check) and the XML is validated.</summary>
     public TddValidationResult Validate(UblObject document, SchematronValidationOptions? options = null, CancellationToken cancellationToken = default)
