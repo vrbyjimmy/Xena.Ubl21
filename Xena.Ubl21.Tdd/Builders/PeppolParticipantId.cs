@@ -74,6 +74,7 @@ public sealed record PeppolParticipantId(string Scheme, string Value)
             return true;
         }
 
+        // Peppol Policy for use of Identifiers 4.4.0, POLICY 1: letters, digits, '-', '.', '_' and '~' only, 1 to 130 after the ICD.
         return value.Length >= 6 && value[..4].All(char.IsAsciiDigit) && value[4] == ':' &&
             value[5..].All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '.' or '_' or '~');
     }
