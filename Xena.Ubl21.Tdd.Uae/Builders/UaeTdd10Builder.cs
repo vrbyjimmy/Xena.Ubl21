@@ -90,7 +90,7 @@ public sealed class UaeTdd10Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the DocumentTypeCode is set.");
         }
 
-        ReportedTransaction = Configure<UaeTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure).Build();
+        ReportedTransaction = BuildPart<UaeTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure);
         return this;
     }
 

@@ -59,7 +59,7 @@ public sealed class ViDATdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete).</summary>
     public ViDATdd110DocumentLineBuilder AddAllowanceCharge(Action<TddAllowanceChargeBuilder> configure)
     {
-        if (Configure<TddAllowanceChargeBuilder, AllowanceChargeType>(new(ViDATdd110Builder.PartProfile, DocumentCurrencyCode), configure).Build() is { } allowanceCharge)
+        if (BuildPart<TddAllowanceChargeBuilder, AllowanceChargeType>(new(ViDATdd110Builder.PartProfile, DocumentCurrencyCode), configure) is { } allowanceCharge)
         {
             AllowanceCharges.Add(allowanceCharge);
         }
@@ -70,7 +70,7 @@ public sealed class ViDATdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>Builds the item by a <see cref="TddItemBuilder"/> (<c>null</c> when incomplete).</summary>
     public ViDATdd110DocumentLineBuilder WithItem(Action<TddItemBuilder> configure)
     {
-        Item = Configure<TddItemBuilder, ItemType>(new(ViDATdd110Builder.PartProfile), configure).Build();
+        Item = BuildPart<TddItemBuilder, ItemType>(new(ViDATdd110Builder.PartProfile), configure);
         return this;
     }
 

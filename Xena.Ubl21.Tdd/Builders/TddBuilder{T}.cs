@@ -10,6 +10,8 @@ public abstract class TddBuilder<T>
 {
     private TddBuildLog _log = new();
 
+    private int _failedParts;
+
     /// <summary>
     /// The log that receives the messages of the check of the required fields when <see cref="Build"/> runs: an error for a missing
     /// or invalid field. Sub-builders made by a method of this builder (taking an <see cref="Action{T}"/>) get the log the builder has at
@@ -23,12 +25,12 @@ public abstract class TddBuilder<T>
 
     /// <summary>Whether every required field is set and valid. The messages go to <paramref name="log"/> (not to <see cref="Log"/>).</summary>
     /// <param name="log">Receives the messages; <c>null</c> to discard them.</param>
-    public bool IsEveryRequiredFieldSet(TddBuildLog? log = null) => Check(log ?? new TddBuildLog());
+    public bool IsEveryRequiredFieldSet(TddBuildLog? log = null) => CheckAll(log ?? new TddBuildLog());
 
     /// <summary>
     /// Makes the object, or returns <c>null</c> when a required field is missing or invalid; the reasons are added to <see cref="Log"/>.
     /// </summary>
-    public T? Build() => Check(Log) ? Create() : null;
+    public T? Build() => CheckAll(Log) ? Create() : null;
 
     /// <summary>
     /// Makes the object, or throws a <see cref="TddBuildException"/> naming each missing or invalid field: the messages of this check and
@@ -37,7 +39,7 @@ public abstract class TddBuilder<T>
     public T BuildOrThrow()
     {
         var log = new TddBuildLog();
-        if (!Check(log))
+        if (!CheckAll(log))
         {
             var messages = Log.Messages.Concat(log.Messages).ToList();
             foreach (var message in log.Messages)
@@ -58,6 +60,23 @@ public abstract class TddBuilder<T>
     /// <summary>Makes the object; called only after <see cref="Check"/> passed.</summary>
     protected abstract T Create();
 
+    /// <summary>
+    /// Configures a builder of a part by <see cref="Configure{TBuilder, TItem}"/> and builds it. A part that can not be built is left out
+    /// (<c>null</c>), its reasons in <see cref="Log"/>, and this builder then fails its check too, so that no document is made without it.
+    /// </summary>
+    protected TItem? BuildPart<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure)
+        where TBuilder : TddBuilder<TItem>
+        where TItem : class
+    {
+        var item = Configure<TBuilder, TItem>(builder, configure).Build();
+        if (item is null)
+        {
+            _failedParts++;
+        }
+
+        return item;
+    }
+
     /// <summary>Makes a sub-builder, gives it this builder's log and lets <paramref name="configure"/> set it up.</summary>
     protected TBuilder Configure<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure)
         where TBuilder : TddBuilder<TItem>
@@ -67,5 +86,17 @@ public abstract class TddBuilder<T>
         builder.Log = Log;
         configure(builder);
         return builder;
+    }
+
+    private bool CheckAll(TddBuildLog log)
+    {
+        var ok = Check(log);
+        if (_failedParts > 0)
+        {
+            log.Error($"Error in {GetType().Name}: {_failedParts} part(s) could not be built and were left out (see the messages logged when they were added)");
+            ok = false;
+        }
+
+        return ok;
     }
 }

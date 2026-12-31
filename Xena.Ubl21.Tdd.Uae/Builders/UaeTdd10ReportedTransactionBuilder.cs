@@ -213,7 +213,8 @@ public sealed class UaeTdd10ReportedTransactionBuilder : TddBuilder<ReportedTran
         IssueTime = issueTime?.Value;
         DocumentTypeCode = typeCode;
         DocumentCurrencyCode = documentCurrency;
-        TaxCurrencyCode = taxCurrency;
+        // A tax currency equal to the document currency is no tax currency: its tax total is the one of the document currency.
+        TaxCurrencyCode = taxCurrency == documentCurrency ? null : taxCurrency;
 
         if (supplier?.Party is { } seller)
         {

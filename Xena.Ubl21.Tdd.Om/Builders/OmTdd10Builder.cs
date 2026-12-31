@@ -32,9 +32,10 @@ public sealed class OmTdd10Builder : TddBuilder<TaxDataType>
 
     private const string ErrorPrefix = "Error in Peppol OM TDD 1.0 builder: ";
 
-    /// <summary>Makes a builder of the default customization and profile ID, issued now.</summary>
+    /// <summary>Makes a builder of the default customization and profile ID, a random UUID, issued now.</summary>
     public OmTdd10Builder()
     {
+        SetRandomUuid();
         SetIssueDateTime(DateTimeOffset.Now);
     }
 
@@ -98,7 +99,7 @@ public sealed class OmTdd10Builder : TddBuilder<TaxDataType>
     /// </summary>
     public OmTdd10Builder WithReportedTransaction(Action<OmTdd10ReportedTransactionBuilder> configure)
     {
-        ReportedTransaction = Configure<OmTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(), configure).Build();
+        ReportedTransaction = BuildPart<OmTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(), configure);
         return this;
     }
 

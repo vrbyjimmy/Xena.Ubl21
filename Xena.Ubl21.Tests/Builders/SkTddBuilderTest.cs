@@ -258,6 +258,34 @@ public sealed class SkTddBuilderTest
     }
 
     [TestMethod]
+    public void LineLeftOutFailsTheBuild()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/Allowance-example.xml"));
+        invoice.InvoiceLine[1].Price!.BaseQuantity!.UnitCode = "H87";
+        var builder = Header().WithReportedTransaction(t => t.InitFromInvoice(invoice));
+        Assert.IsNull(builder.ReportedTransaction);
+        var exception = Assert.ThrowsExactly<TddBuildException>(builder.BuildOrThrow);
+        var texts = exception.Messages.Select(m => m.Text).ToList();
+        Assert.IsTrue(texts.Any(t => t.Contains("PriceBaseQuantityUnitCode 'H87'", StringComparison.Ordinal)), string.Join(Environment.NewLine, texts));
+        Assert.IsTrue(texts.Any(t => t.Contains("1 part(s) could not be built", StringComparison.Ordinal)), string.Join(Environment.NewLine, texts));
+    }
+
+    [TestMethod]
+    public void TaxCurrencyEqualToDocumentCurrency()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));
+        invoice.TaxCurrencyCode = new TaxCurrencyCodeType(invoice.DocumentCurrencyCode!.Value!);
+        var tdd = Header().WithReportedTransaction(t => t.InitFromInvoice(invoice)).BuildOrThrow();
+        var document = AssertValid(tdd);
+        Assert.HasCount(1, document.TaxTotal);
+        Assert.IsNull(document.TaxCurrencyCode);
+    }
+
+    [TestMethod]
+    public void AllowanceChargeNeedsCurrency() =>
+        Assert.ThrowsExactly<InvalidOperationException>(() => new SkTdd110ReportedTransactionBuilder(SkTddTaxDataTypeCode.Submit).AddAllowanceCharge(_ => { }));
+
+    [TestMethod]
     public void SourceWithoutCurrencyIsLogged()
     {
         var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));

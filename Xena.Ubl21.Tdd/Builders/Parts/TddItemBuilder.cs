@@ -27,7 +27,7 @@ public sealed class TddItemBuilder : TddPartBuilder<ItemType>
     /// <summary>Adds a commodity classification built by a <see cref="TddCommodityClassificationBuilder"/> (left out when incomplete).</summary>
     public TddItemBuilder AddCommodityClassification(Action<TddCommodityClassificationBuilder> configure)
     {
-        if (Configure<TddCommodityClassificationBuilder, CommodityClassificationType>(new(Profile), configure).Build() is { } classification)
+        if (BuildPart<TddCommodityClassificationBuilder, CommodityClassificationType>(new(Profile), configure) is { } classification)
         {
             CommodityClassifications.Add(classification);
         }
@@ -38,7 +38,7 @@ public sealed class TddItemBuilder : TddPartBuilder<ItemType>
     /// <summary>Builds the classified tax category by a <see cref="TddTaxCategoryBuilder"/> (<c>null</c> when incomplete).</summary>
     public TddItemBuilder WithClassifiedTaxCategory(Action<TddTaxCategoryBuilder> configure)
     {
-        ClassifiedTaxCategory = Configure<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure).Build();
+        ClassifiedTaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure);
         return this;
     }
 

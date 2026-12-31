@@ -113,7 +113,7 @@ public sealed class SkTdd110Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the TaxDataTypeCode is set.");
         }
 
-        ReportedTransaction = Configure<SkTdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure).Build();
+        ReportedTransaction = BuildPart<SkTdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code), configure);
         return this;
     }
 

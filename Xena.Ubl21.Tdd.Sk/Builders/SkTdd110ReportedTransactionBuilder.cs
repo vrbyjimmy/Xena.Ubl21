@@ -167,7 +167,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
     /// <summary>Adds a billing reference built by a <see cref="TddBillingReferenceBuilder"/> (left out when incomplete).</summary>
     public SkTdd110ReportedTransactionBuilder AddBillingReference(Action<TddBillingReferenceBuilder> configure)
     {
-        if (Configure<TddBillingReferenceBuilder, BillingReferenceType>(new(SkTdd110Builder.PartProfile), configure).Build() is { } reference)
+        if (BuildPart<TddBillingReferenceBuilder, BillingReferenceType>(new(SkTdd110Builder.PartProfile), configure) is { } reference)
         {
             BillingReferences.Add(reference);
         }
@@ -178,7 +178,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
     /// <summary>Adds a payment means built by a <see cref="TddPaymentMeansBuilder"/> (left out when incomplete).</summary>
     public SkTdd110ReportedTransactionBuilder AddPaymentMeans(Action<TddPaymentMeansBuilder> configure)
     {
-        if (Configure<TddPaymentMeansBuilder, PaymentMeansType>(new(SkTdd110Builder.PartProfile), configure).Build() is { } paymentMeans)
+        if (BuildPart<TddPaymentMeansBuilder, PaymentMeansType>(new(SkTdd110Builder.PartProfile), configure) is { } paymentMeans)
         {
             PaymentMeans.Add(paymentMeans);
         }
@@ -186,10 +186,16 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         return this;
     }
 
-    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete).</summary>
+    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete); needs <see cref="DocumentCurrencyCode"/>.</summary>
+    /// <exception cref="InvalidOperationException"><see cref="DocumentCurrencyCode"/> is not set.</exception>
     public SkTdd110ReportedTransactionBuilder AddAllowanceCharge(Action<TddAllowanceChargeBuilder> configure)
     {
-        if (Configure<TddAllowanceChargeBuilder, AllowanceChargeType>(new(SkTdd110Builder.PartProfile, DocumentCurrencyCode), configure).Build() is { } allowanceCharge)
+        if (string.IsNullOrEmpty(DocumentCurrencyCode))
+        {
+            throw new InvalidOperationException("The AllowanceCharge can only be built after the DocumentCurrencyCode is set.");
+        }
+
+        if (BuildPart<TddAllowanceChargeBuilder, AllowanceChargeType>(new(SkTdd110Builder.PartProfile, DocumentCurrencyCode), configure) is { } allowanceCharge)
         {
             AllowanceCharges.Add(allowanceCharge);
         }
@@ -204,7 +210,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         var currency = string.IsNullOrEmpty(DocumentCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the DocumentCurrencyCode is set.")
             : DocumentCurrencyCode;
-        TaxTotalDocumentCurrency = Configure<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure).Build();
+        TaxTotalDocumentCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure);
         return this;
     }
 
@@ -215,7 +221,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         var currency = string.IsNullOrEmpty(TaxCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the TaxCurrencyCode is set.")
             : TaxCurrencyCode;
-        TaxTotalTaxCurrency = Configure<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure).Build();
+        TaxTotalTaxCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure);
         return this;
     }
 
@@ -228,7 +234,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
             throw new InvalidOperationException("The DocumentLine can only be built after the DocumentCurrencyCode is set.");
         }
 
-        if (Configure<SkTdd110DocumentLineBuilder, DocumentLineType>(new(DocumentCurrencyCode), configure).Build() is { } line)
+        if (BuildPart<SkTdd110DocumentLineBuilder, DocumentLineType>(new(DocumentCurrencyCode), configure) is { } line)
         {
             DocumentLines.Add(line);
         }
@@ -455,7 +461,8 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         Note = source.Note;
         TaxPointDate = source.TaxPointDate;
         DocumentCurrencyCode = source.DocumentCurrencyCode;
-        TaxCurrencyCode = source.TaxCurrencyCode;
+        // A tax currency equal to the document currency is no tax currency: its tax total is the one of the document currency.
+        TaxCurrencyCode = source.TaxCurrencyCode == source.DocumentCurrencyCode ? null : source.TaxCurrencyCode;
         if (source.InvoicePeriod is { } period)
         {
             InvoicePeriodStart = period.StartDate?.Value.Date;
@@ -509,7 +516,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
             AddPaymentMeans(p => p.InitFromUbl(paymentMeans));
         }
 
-        foreach (var allowanceCharge in source.AllowanceCharges)
+        foreach (var allowanceCharge in source.AllowanceCharges.Where(_ => HasDocumentCurrency))
         {
             AddAllowanceCharge(a => a.InitFromUbl(allowanceCharge));
         }

@@ -26,7 +26,7 @@ public sealed class TddTaxTotalBuilder : TddPartBuilder<TaxTotalType>
     /// <summary>Adds a subtotal built by a <see cref="TddTaxSubtotalBuilder"/> of this builder's log and currency (left out when incomplete).</summary>
     public TddTaxTotalBuilder AddTaxSubtotal(Action<TddTaxSubtotalBuilder> configure)
     {
-        if (Configure<TddTaxSubtotalBuilder, TaxSubtotalType>(new(Profile, CurrencyCode), configure).Build() is { } subtotal)
+        if (BuildPart<TddTaxSubtotalBuilder, TaxSubtotalType>(new(Profile, CurrencyCode), configure) is { } subtotal)
         {
             Subtotals.Add(subtotal);
         }

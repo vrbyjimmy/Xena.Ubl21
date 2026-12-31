@@ -219,6 +219,9 @@ public sealed class OmTddBuilderTest
         return t;
     }
 
+    [TestMethod]
+    public void NewBuilderHasUuid() => Assert.IsTrue(Guid.TryParse(new OmTdd10Builder().Uuid, out _));
+
     private static void AssertValid(TaxDataType tdd, TddRuleSet? rules = null)
     {
         var result = (rules ?? Rules).ValidateString(OmTdd10Marshaller.TaxData().WriteToString(tdd));

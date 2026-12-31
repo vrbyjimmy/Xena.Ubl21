@@ -40,7 +40,7 @@ public sealed class TddAllowanceChargeBuilder : TddPartBuilder<AllowanceChargeTy
     /// <summary>Builds the tax category by a <see cref="TddTaxCategoryBuilder"/> of this builder's log (<c>null</c> when incomplete).</summary>
     public TddAllowanceChargeBuilder WithTaxCategory(Action<TddTaxCategoryBuilder> configure)
     {
-        TaxCategory = Configure<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure).Build();
+        TaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure);
         return this;
     }
 
