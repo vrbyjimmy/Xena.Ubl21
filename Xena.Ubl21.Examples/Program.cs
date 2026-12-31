@@ -7,3 +7,6 @@ Console.WriteLine($"{Examples.Validate("<Invoice xmlns=\"urn:oasis:names:specifi
 Console.WriteLine(Examples.ReadAnyDocument(Examples.ExampleInvoice));
 Console.WriteLine($"Credit note {Examples.InvoiceToCreditNote(Examples.ExampleInvoice).ID!.Value}");
 Console.WriteLine(Examples.CodeLists());
+Console.WriteLine(TddExamples.ReadViDATdd(TddExamples.ExampleViDATdd));
+Console.WriteLine(TddExamples.ValidateViDATdd(TddExamples.ExampleViDATdd));
+Console.WriteLine(TddExamples.CreateUaeTdd(Examples.ExampleInvoice));

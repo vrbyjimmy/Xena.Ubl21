@@ -1,4 +1,4 @@
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0) [![NuGet: Xena.Ubl21](https://img.shields.io/nuget/v/Xena.Ubl21?label=Xena.Ubl21)](https://www.nuget.org/packages/Xena.Ubl21) [![NuGet: Xena.Ubl21.CodeLists](https://img.shields.io/nuget/v/Xena.Ubl21.CodeLists?label=Xena.Ubl21.CodeLists)](https://www.nuget.org/packages/Xena.Ubl21.CodeLists)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://www.apache.org/licenses/LICENSE-2.0) [![NuGet: Xena.Ubl21](https://img.shields.io/nuget/v/Xena.Ubl21?label=Xena.Ubl21)](https://www.nuget.org/packages/Xena.Ubl21) [![NuGet: Xena.Ubl21.CodeLists](https://img.shields.io/nuget/v/Xena.Ubl21.CodeLists?label=Xena.Ubl21.CodeLists)](https://www.nuget.org/packages/Xena.Ubl21.CodeLists) [![NuGet: Xena.Ubl21.Tdd.Vida](https://img.shields.io/nuget/v/Xena.Ubl21.Tdd.Vida?label=Xena.Ubl21.Tdd.Vida)](https://www.nuget.org/packages/Xena.Ubl21.Tdd.Vida) [![NuGet: Xena.Ubl21.Tdd.Sk](https://img.shields.io/nuget/v/Xena.Ubl21.Tdd.Sk?label=Xena.Ubl21.Tdd.Sk)](https://www.nuget.org/packages/Xena.Ubl21.Tdd.Sk) [![NuGet: Xena.Ubl21.Tdd.Om](https://img.shields.io/nuget/v/Xena.Ubl21.Tdd.Om?label=Xena.Ubl21.Tdd.Om)](https://www.nuget.org/packages/Xena.Ubl21.Tdd.Om) [![NuGet: Xena.Ubl21.Tdd.Uae](https://img.shields.io/nuget/v/Xena.Ubl21.Tdd.Uae?label=Xena.Ubl21.Tdd.Uae)](https://www.nuget.org/packages/Xena.Ubl21.Tdd.Uae)
 
 # Xena.Ubl21
 
@@ -7,6 +7,8 @@
 Xena.Ubl21 gives every one of the 65 documents of [OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/) (Invoice, CreditNote, Order, DespatchAdvice, Catalogue, ApplicationResponse…) a typed C# class, generated from the official schemas, and reads and writes them with validation by those schemas. It is a .NET port of [ph-ubl](https://github.com/phax/ph-ubl) by Philip Helger.
 
 The companion package **Xena.Ubl21.CodeLists** has the 55 code lists of UBL 2.1 (currencies, countries, units of measure, payment means, MIME types, UN/LOCODE…) as enums and data.
+
+The packages **Xena.Ubl21.Tdd.Vida**, **.Sk**, **.Om** and **.Uae** add the Peppol Tax Data Documents built on UBL 2.1: the ViDA pilot, the Slovak Republic, Oman and the United Arab Emirates, each with its schema, its classes and its official validation rules. See [Peppol Tax Data Documents](#peppol-tax-data-documents).
 
 ---
 
@@ -19,6 +21,7 @@ The companion package **Xena.Ubl21.CodeLists** has the 55 code lists of UBL 2.1 
 *   **Concise:** implicit conversions from values (`invoice.ID = "INV-1"`, `line.InvoicedQuantity = 2m`), lists ready to add to.
 *   **Fast:** generated readers and writers on `XmlReader` / `XmlWriter`, no reflection, no `XmlSerializer`.
 *   **Helpers:** an invoice made into a credit note and back (`Ubl21InvoiceHelper`, `Ubl21CreditNoteHelper`), any document read without knowing its type (`Ubl21Marshaller.ReadAny`).
+*   **Peppol Tax Data Documents:** the ViDA pilot, Slovak, Oman and UAE TDDs, read, written and validated by their schemas and their official Schematron rules (bundled).
 *   **Checked against** every example of the OASIS UBL 2.1 distribution and every UBL test file of ph-ubl: each one is read, written and compared with the original.
 
 ---
@@ -28,8 +31,8 @@ The companion package **Xena.Ubl21.CodeLists** has the 55 code lists of UBL 2.1 
 Xena.Ubl21 needs .NET 11.
 
 ```bash
-dotnet add package Xena.Ubl21 --version 1.0.0
-dotnet add package Xena.Ubl21.CodeLists --version 1.0.0   # the code lists, if you need them
+dotnet add package Xena.Ubl21 --version 1.1.0
+dotnet add package Xena.Ubl21.CodeLists --version 1.1.0   # the code lists, if you need them
 ```
 
 ## Quick start
@@ -176,6 +179,57 @@ var airports = Ubl21CodeLists.PortCodesOf(PortFunction.Air);   // UN/LOCODE, 88,
 
 Every list has an enum (a list of more than 4,000 codes, the UN/LOCODE port codes, only its data) and a `CodeList` with its identification (`Info`: version, agency, URIs) and every column of every row. The data is read when a list is first used.
 
+## Peppol Tax Data Documents
+
+A Tax Data Document (TDD) is what a Peppol access point reports to a tax authority about an invoice or credit note it sent or received (continuous transaction control, e-reporting). It is an XML document of its own (`TaxData`), built of UBL 2.1 components. Each kind has its package, a .NET port of the TDD libraries of Philip Helger ([peppol-vida](https://github.com/phax/peppol-vida), [peppol-sk](https://github.com/phax/peppol-sk), [peppol-om](https://github.com/phax/peppol-om), [peppol-uae](https://github.com/phax/peppol-uae)):
+
+| Package | TDD | XML namespace | Classes | Rule sets |
+|---|---|---|---|---|
+| Xena.Ubl21.Tdd.Vida | Peppol ViDA (VAT in the Digital Age) pilot | `urn:peppol:schema:vida-taxdata:1.0` | `Xena.Ubl21.Tdd.Vida.V110` (TDD 1.1.0), `.V100` (TDD 1.0.0) | `vida-1.0.0`, `vida-1.1.0` |
+| Xena.Ubl21.Tdd.Sk | Slovak Republic | `urn:peppol:schema:sk-taxdata:1.0` | `Xena.Ubl21.Tdd.Sk.V10` | `sk-1.0.0`, `sk-1.1.0` |
+| Xena.Ubl21.Tdd.Om | Oman | `urn:peppol:schema:om-taxdata:1.0` | `Xena.Ubl21.Tdd.Om.V10` | `om-1.0.0`, `om-1.0.1`, `om-1.0.2` (from 1 February 2027) |
+| Xena.Ubl21.Tdd.Uae | United Arab Emirates | `urn:peppol:schema:taxdata:1.0` | `Xena.Ubl21.Tdd.Uae.V10` | `uae-1.0.0` … `uae-1.0.5` |
+
+They share **Xena.Ubl21.Tdd**: a `TddRuleSet` validates a TDD first by its XML schema and then, if the schema finds no error, by the official Schematron files of OpenPeppol (for ViDA and Slovakia with the EN 16931 and Peppol rules adapted to the TDD), run by [Xena.Schematron](https://github.com/vrbyjimmy/Xena.Schematron). The files are embedded unchanged.
+
+```bash
+dotnet add package Xena.Ubl21.Tdd.Vida --version 1.1.0   # or .Sk, .Om, .Uae
+```
+
+```csharp
+using Xena.Ubl21.Tdd;
+using Xena.Ubl21.Tdd.Vida;
+
+// Read (validated by the schema of the TDD 1.1.0)
+Xena.Ubl21.Tdd.Vida.V110.TaxDataType tdd = ViDATdd110Marshaller.TaxData().Read("tdd.xml");
+Console.WriteLine(ViDATddCodes.ReporterRoleOf(tdd.ReporterRole?.Value));        // Sender
+Console.WriteLine(tdd.ReportedTransaction[0].ReportedDocument!.ID!.Value);      // INV-2025-0046
+
+// Validate by the schema and the Schematron rules in force today (or ViDATddRules.V110, ViDATddRules.Get("vida-1.1.0"))
+TddValidationResult result = ViDATddRules.InForce().Validate("tdd.xml");
+Console.WriteLine(result.IsValid);
+foreach (var error in result.SchemaErrors)
+{
+    Console.WriteLine(error);
+}
+foreach (var failure in result.Failures)
+{
+    Console.WriteLine($"{failure.Id} {failure.Severity} {failure.Location}: {failure.Text}");
+}
+
+// A TDD made in code is validated the same way, and written by its marshaller
+result = ViDATddRules.V110.Validate(tdd);
+string xml = ViDATdd110Marshaller.TaxData().WriteToString(tdd);
+```
+
+*   `…Rules.All` lists the rule sets of a kind, the oldest first; a `Deprecated` one is replaced by a newer version and kept to validate older documents. `InForce(day)` takes the newest one that is not deprecated and whose `ValidFrom` (if any) has come.
+*   `TddValidationResult` has the errors of the XML schema (`SchemaErrors`), the result of each Schematron file (`SchematronResults`, with SVRL by `ToSvrl()`), all their `Failures`, `Errors` and `Warnings`, and `IsValid`.
+*   The code lists of a TDD are enums (`ViDATddReporterRole`, `UaeTddDocumentScope`…); `…Codes` converts them to and from their codes (`ViDATddReporterRole.Sender.Code()` is `C2`, `UaeTddCodes.DocumentScopeOf("IP")` is `InternationalPeppol`).
+*   Each TDD has its marshaller as UBL documents have theirs (`SkTdd10Marshaller.TaxData()`, `OmTdd10Marshaller.TaxData()`, `UaeTdd10Marshaller.TaxData()`), with the schemas of the TDD and of UBL 2.1 embedded (`…TddSchemas.Instance`).
+*   ViDA TDD 1.0.0 and 1.1.0 have their own classes, as their schemas differ (1.1.0 adds the required `TransmissionUUID`); the Slovak rules 1.0.0 and 1.1.0 share one schema, so do the Oman and the UAE rule sets.
+
+The tests read, write and compare every TDD test file of the four phax libraries and of [phive-rules](https://github.com/phax/phive-rules), and validate each by the rules of its version: the good ones without an error, the bad ones (`bad-ibr-tdd-36.xml`…) with the error of their name.
+
 ## Limits
 
 *   `decimal` holds 28 significant digits: a value with more is rounded. Times keep 7 digits of a second's fraction.
@@ -201,7 +255,7 @@ A class is named as its schema type (`InvoiceType`, `PartyType`, `IDType`), a pr
 
 ## Examples
 
-The project [Xena.Ubl21.Examples](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/Xena.Ubl21.Examples/Examples.cs) has the examples above as code you can run (`dotnet run --project Xena.Ubl21.Examples`); the tests run each of them.
+The project [Xena.Ubl21.Examples](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/Xena.Ubl21.Examples/Examples.cs) has the examples above as code you can run (`dotnet run --project Xena.Ubl21.Examples`); the tests run each of them. [TddExamples.cs](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/Xena.Ubl21.Examples/TddExamples.cs) reads and validates a ViDA TDD and makes a UAE TDD in code.
 
 ## Building
 
@@ -216,8 +270,13 @@ The classes and code lists are generated, and committed. To make them again (fro
 tools/get-sources.sh
 dotnet run --project tools/Xena.Ubl.CodeGen -- tools/ubl21.codegen.json
 dotnet run --project tools/Xena.Ubl.CodeGen -- tools/ubl21-codelists.codegen.json
+for tdd in tdd-vida-100 tdd-vida-110 tdd-sk tdd-om tdd-uae; do
+  dotnet run --project tools/Xena.Ubl.CodeGen -- tools/$tdd.codegen.json
+done
 ```
+
+The TDD schemas (folder `Schemas` of each TDD project) and rules (folder `Rules`) are committed as published; the generator reads the UBL 2.1 schemas they are built on from `tools/schemas`.
 
 ## License
 
-Apache License 2.0, see [LICENSE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/LICENSE). The UBL schemas and code lists are Copyright OASIS Open, the XML Signature schema W3C and the XAdES schemas ETSI, under their own terms: see [NOTICE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/NOTICE) (in the package too).
+Apache License 2.0, see [LICENSE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/LICENSE). The UBL schemas and code lists are Copyright OASIS Open, the XML Signature schema W3C and the XAdES schemas ETSI, under their own terms. The TDD schemas and Schematron rules of OpenPeppol state no licence and are bundled unchanged, naming their origin; the EN 16931 rules adapted to the ViDA and Slovak TDDs come from CEN, whose rules are licensed under the [EUPL 1.2](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/LICENSE-EUPL-1.2.txt). See [NOTICE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/NOTICE) (in the packages too).

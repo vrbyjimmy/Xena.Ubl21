@@ -62,4 +62,22 @@ public sealed class ExamplesTest
 
         StringAssert.Contains(output.ToString(), "Invoice TOSL108");
     }
+
+    [TestMethod]
+    public void ReadViDATdd() =>
+        Assert.AreEqual(
+            "TDD 123e4567-e89b-12d3-a456-426614174000 by the Sender: document INV-2025-0046 of 2025-02-10, 2 lines",
+            Examples.TddExamples.ReadViDATdd(Examples.TddExamples.ExampleViDATdd));
+
+    [TestMethod]
+    public void ValidateViDATdd() =>
+        Assert.AreEqual("vida-1.1.0: valid", Examples.TddExamples.ValidateViDATdd(Examples.TddExamples.ExampleViDATdd));
+
+    [TestMethod]
+    public void CreateUaeTdd()
+    {
+        var xml = Examples.TddExamples.CreateUaeTdd(Examples.Examples.ExampleInvoice);
+        StringAssert.Contains(xml, "<DocumentScope>D</DocumentScope>");
+        Assert.IsTrue(Xena.Ubl21.Tdd.Uae.UaeTddRules.V105.ValidateString(xml).IsValid);
+    }
 }
