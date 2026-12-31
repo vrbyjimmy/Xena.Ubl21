@@ -46,6 +46,13 @@ internal static class XmlAssert
         .Where(a => a.NamespaceURI != "http://www.w3.org/2000/xmlns/" && a.NamespaceURI != "http://www.w3.org/2001/XMLSchema-instance")
         .ToDictionary(a => "{" + a.NamespaceURI + "}" + a.LocalName, a => a.Value);
 
+    private static bool? Boolean(string value) => value switch
+    {
+        "true" or "1" => true,
+        "false" or "0" => false,
+        _ => null,
+    };
+
     private static void AssertValue(string expected, string actual, string path)
     {
         if (expected == actual)
@@ -56,6 +63,11 @@ internal static class XmlAssert
         var e = expected.Trim();
         var a = actual.Trim();
         if (e == a)
+        {
+            return;
+        }
+
+        if (Boolean(e) is { } eb && Boolean(a) is { } ab && eb == ab)
         {
             return;
         }
