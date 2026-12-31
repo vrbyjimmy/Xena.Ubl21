@@ -56,7 +56,7 @@ public sealed class ViDATdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>The base quantity of the price; optional (written without a unit, as by the builder of phax).</summary>
     public decimal? PriceBaseQuantity { get; set; }
 
-    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete).</summary>
+    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete, and then this builder fails).</summary>
     public ViDATdd110DocumentLineBuilder AddAllowanceCharge(Action<TddAllowanceChargeBuilder> configure)
     {
         if (BuildPart<TddAllowanceChargeBuilder, AllowanceChargeType>(new(ViDATdd110Builder.PartProfile, DocumentCurrencyCode), configure) is { } allowanceCharge)

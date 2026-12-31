@@ -23,7 +23,7 @@ public sealed class TddTaxTotalBuilder : TddPartBuilder<TaxTotalType>
     /// <summary>The subtotals.</summary>
     public List<TaxSubtotalType> Subtotals { get; } = [];
 
-    /// <summary>Adds a subtotal built by a <see cref="TddTaxSubtotalBuilder"/> of this builder's log and currency (left out when incomplete).</summary>
+    /// <summary>Adds a subtotal built by a <see cref="TddTaxSubtotalBuilder"/> of this builder's log and currency (left out when incomplete, and then this builder fails).</summary>
     public TddTaxTotalBuilder AddTaxSubtotal(Action<TddTaxSubtotalBuilder> configure)
     {
         if (BuildPart<TddTaxSubtotalBuilder, TaxSubtotalType>(new(Profile, CurrencyCode), configure) is { } subtotal)

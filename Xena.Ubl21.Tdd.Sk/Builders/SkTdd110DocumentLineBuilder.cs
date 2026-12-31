@@ -59,7 +59,7 @@ public sealed class SkTdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>The unit of <see cref="PriceBaseQuantity"/>; optional, the same as <see cref="QuantityUnit"/>.</summary>
     public string? PriceBaseQuantityUnitCode { get; set; }
 
-    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete).</summary>
+    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete, and then this builder fails).</summary>
     public SkTdd110DocumentLineBuilder AddAllowanceCharge(Action<TddAllowanceChargeBuilder> configure)
     {
         if (BuildPart<TddAllowanceChargeBuilder, AllowanceChargeType>(new(SkTdd110Builder.PartProfile, DocumentCurrencyCode), configure) is { } allowanceCharge)

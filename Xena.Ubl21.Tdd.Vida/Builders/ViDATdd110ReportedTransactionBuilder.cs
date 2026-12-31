@@ -158,10 +158,10 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         return this;
     }
 
-    /// <summary>Adds a billing reference built by a <see cref="TddBillingReferenceBuilder"/> (left out when incomplete).</summary>
+    /// <summary>Adds a billing reference built by a <see cref="TddBillingReferenceBuilder"/> (left out when incomplete, which does not stop the build).</summary>
     public ViDATdd110ReportedTransactionBuilder AddBillingReference(Action<TddBillingReferenceBuilder> configure)
     {
-        if (BuildPart<TddBillingReferenceBuilder, BillingReferenceType>(new(ViDATdd110Builder.PartProfile), configure) is { } reference)
+        if (BuildPart<TddBillingReferenceBuilder, BillingReferenceType>(new(ViDATdd110Builder.PartProfile), configure, optional: true) is { } reference)
         {
             BillingReferences.Add(reference);
         }
@@ -169,10 +169,10 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         return this;
     }
 
-    /// <summary>Adds a payment means built by a <see cref="TddPaymentMeansBuilder"/> (left out when incomplete).</summary>
+    /// <summary>Adds a payment means built by a <see cref="TddPaymentMeansBuilder"/> (left out when incomplete, which does not stop the build).</summary>
     public ViDATdd110ReportedTransactionBuilder AddPaymentMeans(Action<TddPaymentMeansBuilder> configure)
     {
-        if (BuildPart<TddPaymentMeansBuilder, PaymentMeansType>(new(ViDATdd110Builder.PartProfile), configure) is { } paymentMeans)
+        if (BuildPart<TddPaymentMeansBuilder, PaymentMeansType>(new(ViDATdd110Builder.PartProfile), configure, optional: true) is { } paymentMeans)
         {
             PaymentMeans.Add(paymentMeans);
         }
@@ -180,7 +180,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         return this;
     }
 
-    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete); needs <see cref="DocumentCurrencyCode"/>.</summary>
+    /// <summary>Adds an allowance or charge built by a <see cref="TddAllowanceChargeBuilder"/> (left out when incomplete, and then this builder fails); needs <see cref="DocumentCurrencyCode"/>.</summary>
     /// <exception cref="InvalidOperationException"><see cref="DocumentCurrencyCode"/> is not set.</exception>
     public ViDATdd110ReportedTransactionBuilder AddAllowanceCharge(Action<TddAllowanceChargeBuilder> configure)
     {
@@ -219,7 +219,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         return this;
     }
 
-    /// <summary>Adds a line built by a <see cref="ViDATdd110DocumentLineBuilder"/> (left out when incomplete); needs <see cref="DocumentCurrencyCode"/>.</summary>
+    /// <summary>Adds a line built by a <see cref="ViDATdd110DocumentLineBuilder"/> (left out when incomplete, and then this builder fails); needs <see cref="DocumentCurrencyCode"/>.</summary>
     /// <exception cref="InvalidOperationException"><see cref="DocumentCurrencyCode"/> is not set.</exception>
     public ViDATdd110ReportedTransactionBuilder AddDocumentLine(Action<ViDATdd110DocumentLineBuilder> configure)
     {

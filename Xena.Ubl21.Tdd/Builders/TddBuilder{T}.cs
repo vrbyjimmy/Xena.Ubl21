@@ -72,12 +72,23 @@ public abstract class TddBuilder<T>
     /// The property that holds the part when there is one part of its kind (as the item of a line): building it again replaces a failed
     /// one. <c>null</c> for a part added to a list (as a line), whose failure stays.
     /// </param>
-    protected TItem? BuildPart<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure, string? slot = null)
+    /// <param name="optional">
+    /// Whether the part only adds information (a payment means, a billing reference, a commodity classification): one that can not be built
+    /// is left out with its messages, as by phax, and does not fail this builder.
+    /// </param>
+    protected TItem? BuildPart<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure, string? slot = null, bool optional = false)
         where TBuilder : TddBuilder<TItem>
         where TItem : class
     {
         var item = Configure<TBuilder, TItem>(builder, configure).Build();
-        if (slot is null)
+        if (optional)
+        {
+            if (item is null)
+            {
+                Log.Warning($"Warning in {GetType().Name}: an optional {typeof(TItem).Name} could not be built and was left out");
+            }
+        }
+        else if (slot is null)
         {
             _failedListParts += item is null ? 1 : 0;
         }

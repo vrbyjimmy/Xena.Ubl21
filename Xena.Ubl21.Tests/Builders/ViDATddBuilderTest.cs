@@ -276,6 +276,20 @@ public sealed class ViDATddBuilderTest
     }
 
     [TestMethod]
+    public void IncompleteOptionalPartsDoNotStopTheTdd()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, (string)Invoices().First()[0]));
+        invoice.PaymentMeans.Add(new Xena.Ubl21.CommonAggregateComponents.PaymentMeansType());
+        invoice.InvoiceLine[0].Item!.CommodityClassification.Add(new Xena.Ubl21.CommonAggregateComponents.CommodityClassificationType
+        {
+            ItemClassificationCode = new Xena.Ubl21.CommonBasicComponents.ItemClassificationCodeType("12345"),
+        });
+        var builder = Envelope(ViDATddReporterRole.Sender).WithReportedTransaction(t => t.InitFromInvoice(invoice).TransmissionUuid = TransmissionUuid);
+        AssertValid(builder.BuildOrThrow());
+        Assert.HasCount(2, builder.Log.Warnings);
+    }
+
+    [TestMethod]
     public void ReportedTransactionNeedsTypeAndRole()
     {
         Assert.ThrowsExactly<InvalidOperationException>(() => new ViDATdd110Builder { ReporterRole = ViDATddReporterRole.Sender }.WithReportedTransaction(_ => { }));
