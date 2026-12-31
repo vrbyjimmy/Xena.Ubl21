@@ -230,12 +230,15 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         return this;
     }
 
+    // A source document without a currency gets no tax totals and lines: Check then logs the missing DocumentCurrencyCode.
+    private bool HasDocumentCurrency => !string.IsNullOrEmpty(DocumentCurrencyCode);
+
     /// <summary>Takes every field of an invoice: header, parties, payment means, allowances and charges, tax totals, monetary totals and lines.</summary>
     public ViDATdd110ReportedTransactionBuilder InitFromInvoice(InvoiceType invoice)
     {
         ArgumentNullException.ThrowIfNull(invoice);
         InitFrom(new TddSourceFields(invoice));
-        foreach (var line in invoice.InvoiceLine)
+        foreach (var line in invoice.InvoiceLine.Where(_ => HasDocumentCurrency))
         {
             AddDocumentLine(l => l.InitFromInvoiceLine(line));
         }
@@ -248,7 +251,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
     {
         ArgumentNullException.ThrowIfNull(creditNote);
         InitFrom(new TddSourceFields(creditNote));
-        foreach (var line in creditNote.CreditNoteLine)
+        foreach (var line in creditNote.CreditNoteLine.Where(_ => HasDocumentCurrency))
         {
             AddDocumentLine(l => l.InitFromCreditNoteLine(line));
         }
@@ -523,12 +526,12 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
             AddAllowanceCharge(a => a.InitFromUbl(allowanceCharge));
         }
 
-        if (DocumentCurrencyCode is not null && source.TaxTotalOf(DocumentCurrencyCode) is { } documentTaxTotal)
+        if (!string.IsNullOrEmpty(DocumentCurrencyCode) && source.TaxTotalOf(DocumentCurrencyCode) is { } documentTaxTotal)
         {
             WithTaxTotalDocumentCurrency(t => t.InitFromUbl(documentTaxTotal));
         }
 
-        if (TaxCurrencyCode is not null && source.TaxTotalOf(TaxCurrencyCode) is { } taxTaxTotal)
+        if (!string.IsNullOrEmpty(TaxCurrencyCode) && source.TaxTotalOf(TaxCurrencyCode) is { } taxTaxTotal)
         {
             WithTaxTotalTaxCurrency(t => t.InitFromUbl(taxTaxTotal));
         }

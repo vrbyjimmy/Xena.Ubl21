@@ -258,6 +258,16 @@ public sealed class SkTddBuilderTest
     }
 
     [TestMethod]
+    public void SourceWithoutCurrencyIsLogged()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));
+        invoice.DocumentCurrencyCode = null;
+        var builder = Header().WithReportedTransaction(t => t.InitFromInvoice(invoice));
+        Assert.IsNull(builder.ReportedTransaction);
+        CollectionAssert.Contains(builder.Log.Messages.Select(m => m.Text).ToList(), "Error in Peppol SK TDD 1.1.0 ReportedTransaction builder: DocumentCurrencyCode is missing");
+    }
+
+    [TestMethod]
     public void ReportedTransactionNeedsTypeAndCurrency()
     {
         Assert.ThrowsExactly<InvalidOperationException>(() => new SkTdd110Builder().WithReportedTransaction(_ => { }));

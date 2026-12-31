@@ -261,6 +261,21 @@ public sealed class ViDATddBuilderTest
     }
 
     [TestMethod]
+    public void SourceWithoutCurrencyIsLogged()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, (string)Invoices().First()[0]));
+        foreach (var currency in new string?[] { null, string.Empty })
+        {
+            invoice.DocumentCurrencyCode = currency is null ? null : new Xena.Ubl21.CommonBasicComponents.DocumentCurrencyCodeType(currency);
+            var builder = Envelope(ViDATddReporterRole.Sender).WithReportedTransaction(t => t.InitFromInvoice(invoice).TransmissionUuid = TransmissionUuid);
+            Assert.IsNull(builder.ReportedTransaction);
+            CollectionAssert.Contains(builder.Log.Messages.Select(m => m.Text).ToList(), "Error in Peppol ViDA pilot TDD 1.1.0 ReportedTransaction builder: DocumentCurrencyCode is missing");
+            var exception = Assert.ThrowsExactly<TddBuildException>(builder.BuildOrThrow);
+            CollectionAssert.Contains(exception.Messages.Select(m => m.Text).ToList(), "Error in Peppol ViDA pilot TDD 1.1.0 ReportedTransaction builder: DocumentCurrencyCode is missing");
+        }
+    }
+
+    [TestMethod]
     public void ReportedTransactionNeedsTypeAndRole()
     {
         Assert.ThrowsExactly<InvalidOperationException>(() => new ViDATdd110Builder { ReporterRole = ViDATddReporterRole.Sender }.WithReportedTransaction(_ => { }));

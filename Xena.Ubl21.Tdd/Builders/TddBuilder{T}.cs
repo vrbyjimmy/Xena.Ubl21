@@ -30,18 +30,22 @@ public abstract class TddBuilder<T>
     /// </summary>
     public T? Build() => Check(Log) ? Create() : null;
 
-    /// <summary>Makes the object, or throws a <see cref="TddBuildException"/> naming each missing or invalid field.</summary>
+    /// <summary>
+    /// Makes the object, or throws a <see cref="TddBuildException"/> naming each missing or invalid field: the messages of this check and
+    /// those <see cref="Log"/> got before (as the reasons a part, such as the reported transaction, could not be built).
+    /// </summary>
     public T BuildOrThrow()
     {
         var log = new TddBuildLog();
         if (!Check(log))
         {
+            var messages = Log.Messages.Concat(log.Messages).ToList();
             foreach (var message in log.Messages)
             {
                 Log.Add(message);
             }
 
-            throw new TddBuildException($"The {typeof(T).Name} can not be built: a required field is missing or invalid.", log.Messages);
+            throw new TddBuildException($"The {typeof(T).Name} can not be built: a required field is missing or invalid.", messages);
         }
 
         return Create();
