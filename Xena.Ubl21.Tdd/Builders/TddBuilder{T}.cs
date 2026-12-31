@@ -80,15 +80,30 @@ public abstract class TddBuilder<T>
         where TBuilder : TddBuilder<TItem>
         where TItem : class
     {
-        var item = Configure<TBuilder, TItem>(builder, configure).Build();
+        TItem? item;
         if (optional)
         {
+            // its own log: the problems of an optional part are warnings of this builder
+            ArgumentNullException.ThrowIfNull(configure);
+            var partLog = new TddBuildLog();
+            builder.Log = partLog;
+            configure(builder);
+            item = builder.Build();
+            foreach (var message in partLog.Messages)
+            {
+                Log.Add(message with { Severity = TddBuildSeverity.Warning });
+            }
+
             if (item is null)
             {
                 Log.Warning($"Warning in {GetType().Name}: an optional {typeof(TItem).Name} could not be built and was left out");
             }
+
+            return item;
         }
-        else if (slot is null)
+
+        item = Configure<TBuilder, TItem>(builder, configure).Build();
+        if (slot is null)
         {
             _failedListParts += item is null ? 1 : 0;
         }

@@ -133,5 +133,10 @@ public sealed class TddSourceFields
     public IReadOnlyList<DocumentReferenceType> AdditionalDocumentReferences { get; }
 
     /// <summary>The first tax total whose tax amount is in a currency; <c>null</c> if none.</summary>
-    public TaxTotalType? TaxTotalOf(string currencyCode) => TaxTotals.FirstOrDefault(t => t.TaxAmount?.CurrencyID == currencyCode);
+    public TaxTotalType? TaxTotalOf(string currencyCode)
+    {
+        // Of two totals in one currency (the tax currency the document currency), the one with the VAT breakdown.
+        var totals = TaxTotals.Where(t => t.TaxAmount?.CurrencyID == currencyCode).ToList();
+        return totals.FirstOrDefault(t => t.TaxSubtotal.Count > 0) ?? totals.FirstOrDefault();
+    }
 }

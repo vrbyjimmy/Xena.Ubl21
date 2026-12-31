@@ -286,7 +286,19 @@ public sealed class ViDATddBuilderTest
         });
         var builder = Envelope(ViDATddReporterRole.Sender).WithReportedTransaction(t => t.InitFromInvoice(invoice).TransmissionUuid = TransmissionUuid);
         AssertValid(builder.BuildOrThrow());
-        Assert.HasCount(2, builder.Log.Warnings);
+        Assert.IsFalse(builder.Log.HasErrors, string.Join(Environment.NewLine, builder.Log.Messages));
+        Assert.HasCount(2, builder.Log.Warnings.Where(m => m.Text.Contains("could not be built", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    public void TaxCurrencyTotalWithoutBreakdownFirst()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, (string)Invoices().First()[0]));
+        var currency = invoice.DocumentCurrencyCode!.Value!;
+        invoice.TaxCurrencyCode = new Xena.Ubl21.CommonBasicComponents.TaxCurrencyCodeType(currency);
+        invoice.TaxTotal.Insert(0, new Xena.Ubl21.CommonAggregateComponents.TaxTotalType { TaxAmount = new Xena.Ubl21.CommonBasicComponents.TaxAmountType(invoice.TaxTotal[0].TaxAmount!.Value) { CurrencyID = currency } });
+        var tdd = Envelope(ViDATddReporterRole.Sender).WithReportedTransaction(t => t.InitFromInvoice(invoice).TransmissionUuid = TransmissionUuid).BuildOrThrow();
+        Assert.IsNotEmpty(AssertValid(tdd).TaxTotal.Single().TaxSubtotal);
     }
 
     [TestMethod]

@@ -158,7 +158,8 @@ public sealed class UaeTddBuilderTest
         var tdd = builder.BuildOrThrow();
         AssertValid(tdd);
         Assert.IsNull(tdd.ReportedTransaction[0].ReportedDocument);
-        Assert.IsTrue(builder.Log.HasErrors, "the missing fields are still reported");
+        Assert.IsFalse(builder.Log.HasErrors, "the TDD is built");
+        Assert.IsTrue(builder.Log.Warnings.Any(), "the missing fields are still reported, as warnings");
     }
 
     [TestMethod]

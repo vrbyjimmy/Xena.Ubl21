@@ -156,12 +156,13 @@ public sealed class UaeTdd10ReportedTransactionBuilder : TddBuilder<ReportedTran
         // the fields of the reported document: not needed by a failed TDD
         var documentLog = new TddBuildLog();
         var documentOk = CheckReportedDocument(documentLog);
+        var ok = documentOk || TddDocumentTypeCode == UaeTddDocumentTypeCode.Failed;
         foreach (var message in documentLog.Messages)
         {
-            log.Add(message);
+            // a failed TDD is made without the incomplete reported document: its problems are warnings then
+            log.Add(ok ? message with { Severity = TddBuildSeverity.Warning } : message);
         }
 
-        var ok = documentOk || TddDocumentTypeCode == UaeTddDocumentTypeCode.Failed;
         if (SourceDocument is null)
         {
             log.Error(ErrorPrefix + "SourceDocument is missing");
