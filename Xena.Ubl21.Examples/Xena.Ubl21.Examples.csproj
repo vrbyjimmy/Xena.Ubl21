@@ -8,6 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Xena.Ubl21\Xena.Ubl21.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.CodeLists\Xena.Ubl21.CodeLists.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Sk\Xena.Ubl21.Tdd.Sk.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.Tdd.Uae\Xena.Ubl21.Tdd.Uae.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.Tdd.Vida\Xena.Ubl21.Tdd.Vida.csproj" />
   </ItemGroup>
@@ -15,6 +16,9 @@
   <ItemGroup>
     <None Include="..\Xena.Ubl21.Tests\Resources\oasis\UBL-Invoice-2.1-Example.xml" Link="UBL-Invoice-2.1-Example.xml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\Xena.Ubl21.Tests\Resources\tdd\vida\phax\tdd\1.1.0\good\base-example.xml" Link="ViDA-TDD-1.1.0-Example.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Xena.Ubl21.Tests\Resources\tdd\vida\phax\vida-pilot-testing\NW-HP-001\NW-HP-001.AT-DK.PeppolBIS.xml" Link="ViDA-Source-Invoice.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Xena.Ubl21.Tests\Resources\tdd\sk\phax\invoice\good\base-example.xml" Link="SK-Source-Invoice.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Xena.Ubl21.Tests\Resources\tdd\uae\phax\billing\inv\Standard tax invoice.xml" Link="UAE-Source-Invoice.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

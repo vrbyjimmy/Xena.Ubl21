@@ -7,7 +7,7 @@
   <PropertyGroup>
     <Authors>Jakub Vrbata</Authors>
     <Copyright>Copyright 2026 Jakub Vrbata. Port of peppol-uae, Copyright 2025-2026 Philip Helger. The TDD schema and rules: OpenPeppol AISBL.</Copyright>
-    <Description>The Peppol Tax Data Document (TDD) of the United Arab Emirates in .NET: typed classes of the TDD schema, built on the UBL 2.1 classes of Xena.Ubl21, read and written with XML schema validation, and validation by the official Schematron rules of OpenPeppol (bundled). A .NET port of phax peppol-uae. The OpenPeppol schema and rules inside keep their own terms (see NOTICE).</Description>
+    <Description>The Peppol Tax Data Document (TDD) of the United Arab Emirates in .NET: typed classes of the TDD schema, built on the UBL 2.1 classes of Xena.Ubl21, read and written with XML schema validation, a builder that makes the TDD of a UBL invoice or credit note, and validation by the official Schematron rules of OpenPeppol (bundled). A .NET port of phax peppol-uae. The OpenPeppol schema and rules inside keep their own terms (see NOTICE).</Description>
     <PackageTags>peppol;tdd;uae;united-arab-emirates;pint-ae;ctc;e-reporting;tax-data;ubl;ubl21;schematron</PackageTags>
     <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>
     <RepositoryUrl>https://github.com/vrbyjimmy/Xena.Ubl21.git</RepositoryUrl>

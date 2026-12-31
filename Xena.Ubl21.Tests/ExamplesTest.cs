@@ -80,4 +80,22 @@ public sealed class ExamplesTest
         StringAssert.Contains(xml, "<DocumentScope>D</DocumentScope>");
         Assert.IsTrue(Xena.Ubl21.Tdd.Uae.UaeTddRules.V105.ValidateString(xml).IsValid);
     }
+
+    [TestMethod]
+    public void BuildViDATdd() =>
+        Assert.AreEqual(
+            "valid ViDA TDD of NW-HP-001 - AT-DK, UUID a5bcb919-b2b9-535c-9c19-60a869f7615d",
+            Examples.TddExamples.BuildViDATdd(Examples.TddExamples.ExampleViDASourceInvoice));
+
+    [TestMethod]
+    public void BuildSkTdd()
+    {
+        var xml = Examples.TddExamples.BuildSkTdd(Examples.TddExamples.ExampleSkSourceInvoice);
+        StringAssert.Contains(xml, "<cbc:CustomizationID>urn:peppol:taxdata:sk-1</cbc:CustomizationID>");
+        Assert.IsTrue(Xena.Ubl21.Tdd.Sk.SkTddRules.V110.ValidateString(xml).IsValid);
+    }
+
+    [TestMethod]
+    public void BuildUaeTdd() =>
+        Assert.AreEqual("uae-1.0.5: valid", Examples.TddExamples.BuildUaeTdd(Examples.TddExamples.ExampleUaeSourceInvoice));
 }

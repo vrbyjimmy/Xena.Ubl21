@@ -10,3 +10,6 @@ Console.WriteLine(Examples.CodeLists());
 Console.WriteLine(TddExamples.ReadViDATdd(TddExamples.ExampleViDATdd));
 Console.WriteLine(TddExamples.ValidateViDATdd(TddExamples.ExampleViDATdd));
 Console.WriteLine(TddExamples.CreateUaeTdd(Examples.ExampleInvoice));
+Console.WriteLine(TddExamples.BuildViDATdd(TddExamples.ExampleViDASourceInvoice));
+Console.WriteLine(TddExamples.BuildSkTdd(TddExamples.ExampleSkSourceInvoice));
+Console.WriteLine(TddExamples.BuildUaeTdd(TddExamples.ExampleUaeSourceInvoice));
