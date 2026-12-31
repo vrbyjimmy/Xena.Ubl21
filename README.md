@@ -176,6 +176,11 @@ var airports = Ubl21CodeLists.PortCodesOf(PortFunction.Air);   // UN/LOCODE, 88,
 
 Every list has an enum (a list of more than 4,000 codes, the UN/LOCODE port codes, only its data) and a `CodeList` with its identification (`Info`: version, agency, URIs) and every column of every row. The data is read when a list is first used.
 
+## Limits
+
+*   `decimal` holds 28 significant digits: a value with more is rounded. Times keep 7 digits of a second's fraction.
+*   Whitespace alone between the elements of a mixed content (some XML Signature and XAdES types) is layout: it is not kept.
+
 ## Namespaces of the classes
 
 | XML namespace | Prefix | C# namespace |
@@ -196,7 +201,7 @@ A class is named as its schema type (`InvoiceType`, `PartyType`, `IDType`), a pr
 
 ## Examples
 
-The project [Xena.Ubl21.Examples](Xena.Ubl21.Examples/Examples.cs) has the examples above as code you can run (`dotnet run --project Xena.Ubl21.Examples`); the tests run each of them.
+The project [Xena.Ubl21.Examples](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/Xena.Ubl21.Examples/Examples.cs) has the examples above as code you can run (`dotnet run --project Xena.Ubl21.Examples`); the tests run each of them.
 
 ## Building
 
@@ -215,4 +220,4 @@ dotnet run --project tools/Xena.Ubl.CodeGen -- tools/ubl21-codelists.codegen.jso
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). The UBL schemas and code lists are Copyright OASIS Open, the XML Signature schema W3C and the XAdES schemas ETSI, under their own terms: see [NOTICE](NOTICE).
+Apache License 2.0, see [LICENSE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/LICENSE). The UBL schemas and code lists are Copyright OASIS Open, the XML Signature schema W3C and the XAdES schemas ETSI, under their own terms: see [NOTICE](https://github.com/vrbyjimmy/Xena.Ubl21/blob/main/NOTICE) (in the package too).

@@ -27,6 +27,26 @@ public sealed class HelperTest
     }
 
     [TestMethod]
+    public void SubLines()
+    {
+        var line = new Xena.Ubl21.CommonAggregateComponents.InvoiceLineType { ID = "1" };
+        line.SubInvoiceLine.Add(new Xena.Ubl21.CommonAggregateComponents.InvoiceLineType { ID = "1.1", InvoicedQuantity = 3m });
+        var creditNoteLine = Ubl21InvoiceHelper.CloneToCreditNoteLine(line);
+        Assert.AreEqual(1, creditNoteLine.SubCreditNoteLine.Count);
+        Assert.AreEqual(3m, creditNoteLine.SubCreditNoteLine[0].CreditedQuantity!.Value);
+        Assert.AreEqual(line, Ubl21CreditNoteHelper.CloneToInvoiceLine(creditNoteLine));
+    }
+
+    [TestMethod]
+    public void BinaryBetweenTypes()
+    {
+        var picture = new Xena.Ubl21.UnqualifiedDataTypes.PictureType([1, 2]) { MimeCode = "image/png" };
+        var graphic = UblConverter.Convert<Xena.Ubl21.UnqualifiedDataTypes.GraphicType>(picture);
+        CollectionAssert.AreEqual(new byte[] { 1, 2 }, graphic.Value);
+        Assert.AreEqual("image/png", graphic.MimeCode);
+    }
+
+    [TestMethod]
     public void Lines()
     {
         var creditNote = Ubl21Marshaller.CreditNote().Read(Path.Combine(Resources, "UBL-CreditNote-2.1-Example.xml"));

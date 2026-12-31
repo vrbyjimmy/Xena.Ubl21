@@ -109,13 +109,20 @@ public class UblMarshaller<T>
             {
             }
         }
-        catch (Exception e) when (e is XmlException or FormatException or OverflowException)
+        catch (Exception e) when (e is XmlException or FormatException or OverflowException or UblReadException)
         {
+            // The validator reports a value or element it refuses before the reader fails on it: its errors say more
+            if (errors.Any(r => r.Severity == XmlSeverityType.Error))
+            {
+                throw new UblReadException($"The {DocumentType.LocalName} is not valid by its schema.", errors);
+            }
+
+            if (e is UblReadException)
+            {
+                throw;
+            }
+
             throw new UblReadException($"The {DocumentType.LocalName} can not be read: {e.Message}", e);
-        }
-        catch (UblReadException) when (errors.Any(e => e.Severity == XmlSeverityType.Error))
-        {
-            throw new UblReadException($"The {DocumentType.LocalName} is not valid by its schema.", errors);
         }
 
         if (errors.Any(e => e.Severity == XmlSeverityType.Error))

@@ -85,7 +85,11 @@ public sealed class MarshallerTest
     public void InvalidValue()
     {
         var xml = File.ReadAllText(InvoiceFile).Replace("<cbc:IssueDate>2009-12-15</cbc:IssueDate>", "<cbc:IssueDate>15.12.2009</cbc:IssueDate>", StringComparison.Ordinal);
-        Assert.ThrowsExactly<UblReadException>(() => Ubl21Marshaller.Invoice().ReadString(xml));
+        var e = Assert.ThrowsExactly<UblReadException>(() => Ubl21Marshaller.Invoice().ReadString(xml));
+        Assert.IsTrue(e.Errors.Count > 0, "the errors of the validation are kept");
+        Assert.IsTrue(e.Errors[0].LineNumber > 0);
+        var amount = File.ReadAllText(InvoiceFile).Replace(">729</cbc:PayableAmount>", ">abc</cbc:PayableAmount>", StringComparison.Ordinal);
+        Assert.IsTrue(Assert.ThrowsExactly<UblReadException>(() => Ubl21Marshaller.Invoice().ReadString(amount)).Errors.Count > 0);
         Assert.ThrowsExactly<UblReadException>(() => new UblMarshaller<InvoiceType>(Ubl21DocumentTypes.Invoice, Ubl21Schemas.Instance) { UseSchema = false }.ReadString(xml));
     }
 

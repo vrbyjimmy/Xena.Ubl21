@@ -11,6 +11,7 @@ public static class Ubl21InvoiceHelper
     {
         ["InvoiceTypeCode"] = "CreditNoteTypeCode",
         ["InvoiceLine"] = "CreditNoteLine",
+        ["SubInvoiceLine"] = "SubCreditNoteLine",
         ["InvoicedQuantity"] = "CreditedQuantity",
     };
 

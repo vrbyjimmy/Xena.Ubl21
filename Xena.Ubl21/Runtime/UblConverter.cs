@@ -39,12 +39,12 @@ public static class UblConverter
             }
 
             var targetIsList = IsList(property.PropertyType);
-            if (value is IList list && !targetIsList)
+            if (value is IList list and not Array && !targetIsList)
             {
                 // A repeated member becomes a single one: its first value
                 value = list.Count == 0 ? null : list[0];
             }
-            else if (value is not IList && targetIsList)
+            else if ((value is not IList || value is Array) && targetIsList)
             {
                 // A single member becomes a repeated one of one value
                 var wrapped = new List<object> { value };
@@ -73,7 +73,7 @@ public static class UblConverter
             targetType = nullable;
         }
 
-        if (value is IList list && targetType.IsGenericType && targetType.GetGenericTypeDefinition() == typeof(List<>))
+        if (value is IList list and not Array && IsList(targetType))
         {
             var itemType = targetType.GetGenericArguments()[0];
             var result = (IList)Activator.CreateInstance(targetType)!;
