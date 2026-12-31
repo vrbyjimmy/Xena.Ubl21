@@ -42,7 +42,7 @@ public class UblMarshaller<T>
     public List<KeyValuePair<string, string>> Namespaces { get; }
 
     /// <summary>The compiled schemas of the document.</summary>
-    public XmlSchemaSet Schemas => SchemaProvider.GetSchemaSet(DocumentType.Schema);
+    public XmlSchemaSet Schemas => SchemaProvider.GetSchemaSet([.. DocumentType.Schemas]);
 
     /// <summary>Reads a document from a file.</summary>
     public T Read(string path)

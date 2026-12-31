@@ -30,11 +30,20 @@ internal sealed class CodeGenConfig
     /// <summary>The class of the document types and marshallers made (e.g. Ubl21).</summary>
     public string DocumentClassPrefix { get; set; } = string.Empty;
 
+    /// <summary>The class whose <c>Instance</c> provides the schemas to the marshallers (default: the prefix + Schemas, e.g. Ubl21Schemas).</summary>
+    public string? SchemaProviderClass { get; set; }
+
     /// <summary>The C# namespace of the document types and marshallers.</summary>
     public string DocumentClassNamespace { get; set; } = string.Empty;
 
     /// <summary>The path of a document schema as the runtime loads it, with {0} for the file name (e.g. maindoc/{0}).</summary>
     public string DocumentSchemaPath { get; set; } = "{0}";
+
+    /// <summary>
+    /// The schemas (<c>xena-schema:</c> URIs) loaded before every document schema: those of the namespaces the document schemas
+    /// import without a <c>schemaLocation</c>.
+    /// </summary>
+    public List<string> DocumentImports { get; set; } = [];
 
     /// <summary>The code lists to make (none if null).</summary>
     public CodeListConfig? CodeLists { get; set; }

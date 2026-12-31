@@ -22,10 +22,13 @@ if (config.CodeLists is not null)
     return new CodeListGenerator(config.CodeLists, baseDir, config.Header).Run();
 }
 
-var set = new XmlSchemaSet { XmlResolver = new XmlUrlResolver() };
+// Local files only: a schemaLocation on the web (as some schemas built on UBL have) is not followed; its namespace is loaded from
+// the local schemas listed in the configuration.
+var resolver = new LocalFileResolver();
+var set = new XmlSchemaSet { XmlResolver = resolver };
 var errors = new List<string>();
 set.ValidationEventHandler += (_, e) => errors.Add($"{e.Severity}: {e.Message} ({e.Exception?.SourceUri}:{e.Exception?.LineNumber})");
-var readerSettings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Parse, XmlResolver = new XmlUrlResolver() };
+var readerSettings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Parse, XmlResolver = resolver };
 IEnumerable<string> Expand(IEnumerable<string> patterns) => patterns.SelectMany<string, string>(p => p.EndsWith("/*", StringComparison.Ordinal)
     ? Directory.GetFiles(Path.Combine(schemaDir, p[..^2]), "*.xsd").Order(StringComparer.Ordinal)
     : [Path.Combine(schemaDir, p)]);

@@ -101,7 +101,9 @@ internal sealed class SchemaReader
             return;
         }
 
-        if (type.BaseXmlSchemaType is XmlSchemaComplexType baseType && _types.TryGetValue(baseType, out var baseModel) && !baseModel.IsExternal)
+        // An external base (a class generated elsewhere) is read too, so that what it declares (its value, attributes and
+        // elements) is inherited, not declared again; it is not generated.
+        if (type.BaseXmlSchemaType is XmlSchemaComplexType baseType && _types.TryGetValue(baseType, out var baseModel))
         {
             FillOnce(baseType, baseModel);
         }

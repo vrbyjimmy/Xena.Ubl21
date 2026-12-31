@@ -1,0 +1,15 @@
+namespace Xena.Ubl21.Tdd.Om;
+
+/// <summary>
+/// The XML schemas of the TDD embedded in this library (root <c>tdd-om</c>), with those of UBL 2.1 they are built on (root
+/// <c>ubl21</c> of <see cref="Ubl21Schemas"/>).
+/// </summary>
+public static class OmTddSchemas
+{
+    /// <summary>The name of the root of the TDD schemas.</summary>
+    public const string Root = "tdd-om";
+
+    /// <summary>The provider of the TDD schemas and of the UBL 2.1 schemas.</summary>
+    public static UblSchemaProvider Instance { get; } =
+        new UblSchemaProvider(Ubl21Schemas.Instance).AddRoot(Root, typeof(OmTddSchemas).Assembly, "Xena.Ubl21.Tdd.Om.Schemas/");
+}

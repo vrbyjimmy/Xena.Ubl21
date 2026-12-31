@@ -3,11 +3,17 @@
     <File Path=".editorconfig" />
     <File Path="Directory.Build.props" />
     <File Path="LICENSE" />
+    <File Path="LICENSE-EUPL-1.2.txt" />
     <File Path="NOTICE" />
     <File Path="README.md" />
   </Folder>
   <Project Path="Xena.Ubl21/Xena.Ubl21.csproj" />
   <Project Path="Xena.Ubl21.CodeLists/Xena.Ubl21.CodeLists.csproj" />
+  <Project Path="Xena.Ubl21.Tdd/Xena.Ubl21.Tdd.csproj" />
+  <Project Path="Xena.Ubl21.Tdd.Om/Xena.Ubl21.Tdd.Om.csproj" />
+  <Project Path="Xena.Ubl21.Tdd.Sk/Xena.Ubl21.Tdd.Sk.csproj" />
+  <Project Path="Xena.Ubl21.Tdd.Uae/Xena.Ubl21.Tdd.Uae.csproj" />
+  <Project Path="Xena.Ubl21.Tdd.Vida/Xena.Ubl21.Tdd.Vida.csproj" />
   <Project Path="Xena.Ubl21.Examples/Xena.Ubl21.Examples.csproj" />
   <Project Path="Xena.Ubl21.Tests/Xena.Ubl21.Tests.csproj" />
   <Project Path="tools/Xena.Ubl.CodeGen/Xena.Ubl.CodeGen.csproj" />

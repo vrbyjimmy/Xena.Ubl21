@@ -8,10 +8,13 @@
   <ItemGroup>
     <ProjectReference Include="..\Xena.Ubl21\Xena.Ubl21.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.CodeLists\Xena.Ubl21.CodeLists.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Uae\Xena.Ubl21.Tdd.Uae.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Vida\Xena.Ubl21.Tdd.Vida.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="..\Xena.Ubl21.Tests\Resources\oasis\UBL-Invoice-2.1-Example.xml" Link="UBL-Invoice-2.1-Example.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Xena.Ubl21.Tests\Resources\tdd\vida\phax\tdd\1.1.0\good\base-example.xml" Link="ViDA-TDD-1.1.0-Example.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
