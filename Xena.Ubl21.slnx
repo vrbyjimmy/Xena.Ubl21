@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="NOTICE" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Xena.Ubl21/Xena.Ubl21.csproj" />
+  <Project Path="Xena.Ubl21.Tests/Xena.Ubl21.Tests.csproj" />
+  <Project Path="tools/Xena.Ubl.CodeGen/Xena.Ubl.CodeGen.csproj" />
+</Solution>
