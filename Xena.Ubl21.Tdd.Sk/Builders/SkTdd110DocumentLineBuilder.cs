@@ -73,7 +73,7 @@ public sealed class SkTdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>Builds the item by a <see cref="TddItemBuilder"/> (<c>null</c> when incomplete).</summary>
     public SkTdd110DocumentLineBuilder WithItem(Action<TddItemBuilder> configure)
     {
-        Item = BuildPart<TddItemBuilder, ItemType>(new(SkTdd110Builder.PartProfile), configure);
+        Item = BuildPart<TddItemBuilder, ItemType>(new(SkTdd110Builder.PartProfile), configure, nameof(Item));
         return this;
     }
 
@@ -168,11 +168,7 @@ public sealed class SkTdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
 
         foreach (var allowanceCharge in allowanceCharges)
         {
-            AddAllowanceCharge(a =>
-            {
-                a.InitFromUbl(allowanceCharge);
-                a.TaxCategory = null;
-            });
+            AddAllowanceCharge(a => a.InitFromUbl(allowanceCharge, withTaxCategory: false));
         }
 
         if (item is not null)

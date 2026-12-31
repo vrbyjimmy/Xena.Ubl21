@@ -210,7 +210,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         var currency = string.IsNullOrEmpty(DocumentCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the DocumentCurrencyCode is set.")
             : DocumentCurrencyCode;
-        TaxTotalDocumentCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure);
+        TaxTotalDocumentCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure, nameof(TaxTotalDocumentCurrency));
         return this;
     }
 
@@ -221,7 +221,7 @@ public sealed class SkTdd110ReportedTransactionBuilder : TddBuilder<ReportedTran
         var currency = string.IsNullOrEmpty(TaxCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the TaxCurrencyCode is set.")
             : TaxCurrencyCode;
-        TaxTotalTaxCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure);
+        TaxTotalTaxCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(SkTdd110Builder.PartProfile, currency), configure, nameof(TaxTotalTaxCurrency));
         return this;
     }
 

@@ -29,7 +29,7 @@ public sealed class TddTaxSubtotalBuilder : TddPartBuilder<TaxSubtotalType>
     /// <summary>Builds the tax category by a <see cref="TddTaxCategoryBuilder"/> of this builder's log (<c>null</c> when incomplete).</summary>
     public TddTaxSubtotalBuilder WithTaxCategory(Action<TddTaxCategoryBuilder> configure)
     {
-        TaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure);
+        TaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure, nameof(TaxCategory));
         return this;
     }
 
@@ -39,7 +39,7 @@ public sealed class TddTaxSubtotalBuilder : TddPartBuilder<TaxSubtotalType>
         ArgumentNullException.ThrowIfNull(subtotal);
         TaxableAmount = subtotal.TaxableAmount?.Value;
         TaxAmount = subtotal.TaxAmount?.Value;
-        TaxCategory = subtotal.TaxCategory is { } category ? BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), c => c.InitFromUbl(category)) : null;
+        TaxCategory = subtotal.TaxCategory is { } category ? BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), c => c.InitFromUbl(category), nameof(TaxCategory)) : null;
         return this;
     }
 

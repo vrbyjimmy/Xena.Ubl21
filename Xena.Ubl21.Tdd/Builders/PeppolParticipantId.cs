@@ -30,7 +30,10 @@ public sealed record PeppolParticipantId(string Scheme, string Value)
             return null;
         }
 
-        return new PeppolParticipantId(scheme!, scheme == DefaultScheme ? value!.ToLowerInvariant() : value!);
+        // The scheme is compared without case (as Peppol does); the default one is kept in lower case, with its value.
+        return string.Equals(scheme, DefaultScheme, StringComparison.OrdinalIgnoreCase)
+            ? new PeppolParticipantId(DefaultScheme, value!.ToLowerInvariant())
+            : new PeppolParticipantId(scheme!, value!);
     }
 
     /// <summary>
@@ -66,7 +69,7 @@ public sealed record PeppolParticipantId(string Scheme, string Value)
             return false;
         }
 
-        if (scheme != DefaultScheme)
+        if (!string.Equals(scheme, DefaultScheme, StringComparison.OrdinalIgnoreCase))
         {
             return true;
         }

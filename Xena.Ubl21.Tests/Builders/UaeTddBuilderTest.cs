@@ -270,6 +270,13 @@ public sealed class UaeTddBuilderTest
             .Order(StringComparer.Ordinal)
             .Select(f => new object[] { f });
 
+    [TestMethod]
+    public void ParticipantSchemeIgnoresCase()
+    {
+        Assert.IsNull(PeppolParticipantId.Create("ISO6523-ACTORID-UPIS", "abc"));
+        Assert.AreEqual(new PeppolParticipantId("iso6523-actorid-upis", "0088:abc"), PeppolParticipantId.Create("ISO6523-ACTORID-UPIS", "0088:ABC"));
+    }
+
     private static UaeTdd10Builder Header(UaeTddDocumentTypeCode code) => new()
     {
         DocumentTypeCode = code,

@@ -99,7 +99,7 @@ public sealed class OmTdd10Builder : TddBuilder<TaxDataType>
     /// </summary>
     public OmTdd10Builder WithReportedTransaction(Action<OmTdd10ReportedTransactionBuilder> configure)
     {
-        ReportedTransaction = BuildPart<OmTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(), configure);
+        ReportedTransaction = BuildPart<OmTdd10ReportedTransactionBuilder, ReportedTransactionType>(new(), configure, nameof(ReportedTransaction));
         return this;
     }
 

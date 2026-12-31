@@ -38,7 +38,7 @@ public sealed class TddItemBuilder : TddPartBuilder<ItemType>
     /// <summary>Builds the classified tax category by a <see cref="TddTaxCategoryBuilder"/> (<c>null</c> when incomplete).</summary>
     public TddItemBuilder WithClassifiedTaxCategory(Action<TddTaxCategoryBuilder> configure)
     {
-        ClassifiedTaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure);
+        ClassifiedTaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure, nameof(ClassifiedTaxCategory));
         return this;
     }
 

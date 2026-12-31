@@ -119,7 +119,7 @@ public sealed class ViDATdd110Builder : TddBuilder<TaxDataType>
             throw new InvalidOperationException("The ReportedTransaction can only be built after the ReporterRole is set.");
         }
 
-        ReportedTransaction = BuildPart<ViDATdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code, role), configure);
+        ReportedTransaction = BuildPart<ViDATdd110ReportedTransactionBuilder, ReportedTransactionType>(new(code, role), configure, nameof(ReportedTransaction));
         return this;
     }
 

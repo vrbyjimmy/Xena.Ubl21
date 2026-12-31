@@ -70,7 +70,7 @@ public sealed class ViDATdd110DocumentLineBuilder : TddBuilder<DocumentLineType>
     /// <summary>Builds the item by a <see cref="TddItemBuilder"/> (<c>null</c> when incomplete).</summary>
     public ViDATdd110DocumentLineBuilder WithItem(Action<TddItemBuilder> configure)
     {
-        Item = BuildPart<TddItemBuilder, ItemType>(new(ViDATdd110Builder.PartProfile), configure);
+        Item = BuildPart<TddItemBuilder, ItemType>(new(ViDATdd110Builder.PartProfile), configure, nameof(Item));
         return this;
     }
 

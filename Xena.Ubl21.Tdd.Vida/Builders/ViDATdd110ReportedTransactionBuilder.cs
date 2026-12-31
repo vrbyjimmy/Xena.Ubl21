@@ -204,7 +204,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         var currency = string.IsNullOrEmpty(DocumentCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the DocumentCurrencyCode is set.")
             : DocumentCurrencyCode;
-        TaxTotalDocumentCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(ViDATdd110Builder.PartProfile, currency), configure);
+        TaxTotalDocumentCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(ViDATdd110Builder.PartProfile, currency), configure, nameof(TaxTotalDocumentCurrency));
         return this;
     }
 
@@ -215,7 +215,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
         var currency = string.IsNullOrEmpty(TaxCurrencyCode)
             ? throw new InvalidOperationException("The TaxTotal can only be built after the TaxCurrencyCode is set.")
             : TaxCurrencyCode;
-        TaxTotalTaxCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(ViDATdd110Builder.PartProfile, currency), configure);
+        TaxTotalTaxCurrency = BuildPart<TddTaxTotalBuilder, TaxTotalType>(new(ViDATdd110Builder.PartProfile, currency), configure, nameof(TaxTotalTaxCurrency));
         return this;
     }
 
@@ -452,6 +452,7 @@ public sealed class ViDATdd110ReportedTransactionBuilder : TddBuilder<ReportedTr
             ok = false;
         }
 
+        // As phax and the rule ibr-tdd-92 of the ViDA TDD 1.1.0: for C3 every VAT breakdown has its rate, category O included.
         var index = 0;
         foreach (var subtotal in TaxTotalDocumentCurrency?.TaxSubtotal ?? [])
         {

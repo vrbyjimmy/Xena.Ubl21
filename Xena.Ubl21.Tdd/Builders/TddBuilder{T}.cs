@@ -10,7 +10,9 @@ public abstract class TddBuilder<T>
 {
     private TddBuildLog _log = new();
 
-    private int _failedParts;
+    private readonly HashSet<string> _failedSlots = [];
+
+    private int _failedListParts;
 
     /// <summary>
     /// The log that receives the messages of the check of the required fields when <see cref="Build"/> runs: an error for a missing
@@ -64,14 +66,28 @@ public abstract class TddBuilder<T>
     /// Configures a builder of a part by <see cref="Configure{TBuilder, TItem}"/> and builds it. A part that can not be built is left out
     /// (<c>null</c>), its reasons in <see cref="Log"/>, and this builder then fails its check too, so that no document is made without it.
     /// </summary>
-    protected TItem? BuildPart<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure)
+    /// <param name="builder">The builder of the part.</param>
+    /// <param name="configure">Sets the builder up.</param>
+    /// <param name="slot">
+    /// The property that holds the part when there is one part of its kind (as the item of a line): building it again replaces a failed
+    /// one. <c>null</c> for a part added to a list (as a line), whose failure stays.
+    /// </param>
+    protected TItem? BuildPart<TBuilder, TItem>(TBuilder builder, Action<TBuilder> configure, string? slot = null)
         where TBuilder : TddBuilder<TItem>
         where TItem : class
     {
         var item = Configure<TBuilder, TItem>(builder, configure).Build();
-        if (item is null)
+        if (slot is null)
         {
-            _failedParts++;
+            _failedListParts += item is null ? 1 : 0;
+        }
+        else if (item is null)
+        {
+            _failedSlots.Add(slot);
+        }
+        else
+        {
+            _failedSlots.Remove(slot);
         }
 
         return item;
@@ -91,9 +107,10 @@ public abstract class TddBuilder<T>
     private bool CheckAll(TddBuildLog log)
     {
         var ok = Check(log);
-        if (_failedParts > 0)
+        var failed = _failedListParts + _failedSlots.Count;
+        if (failed > 0)
         {
-            log.Error($"Error in {GetType().Name}: {_failedParts} part(s) could not be built and were left out (see the messages logged when they were added)");
+            log.Error($"Error in {GetType().Name}: {failed} part(s) could not be built and were left out (see the messages logged when they were added)");
             ok = false;
         }
 

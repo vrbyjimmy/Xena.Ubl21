@@ -40,12 +40,12 @@ public sealed class TddAllowanceChargeBuilder : TddPartBuilder<AllowanceChargeTy
     /// <summary>Builds the tax category by a <see cref="TddTaxCategoryBuilder"/> of this builder's log (<c>null</c> when incomplete).</summary>
     public TddAllowanceChargeBuilder WithTaxCategory(Action<TddTaxCategoryBuilder> configure)
     {
-        TaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure);
+        TaxCategory = BuildPart<TddTaxCategoryBuilder, TaxCategoryType>(new(Profile), configure, nameof(TaxCategory));
         return this;
     }
 
-    /// <summary>Takes the fields of a UBL allowance or charge (its first tax category).</summary>
-    public TddAllowanceChargeBuilder InitFromUbl(AllowanceChargeType allowanceCharge)
+    /// <summary>Takes the fields of a UBL allowance or charge (its first tax category, unless <paramref name="withTaxCategory"/> is <c>false</c>).</summary>
+    public TddAllowanceChargeBuilder InitFromUbl(AllowanceChargeType allowanceCharge, bool withTaxCategory = true)
     {
         ArgumentNullException.ThrowIfNull(allowanceCharge);
         if (allowanceCharge.ChargeIndicator is { } indicator)
@@ -62,7 +62,7 @@ public sealed class TddAllowanceChargeBuilder : TddPartBuilder<AllowanceChargeTy
         MultiplicationFactor = allowanceCharge.MultiplierFactorNumeric?.Value;
         Amount = allowanceCharge.Amount?.Value;
         BaseAmount = allowanceCharge.BaseAmount?.Value;
-        if (allowanceCharge.TaxCategory.Count > 0)
+        if (withTaxCategory && allowanceCharge.TaxCategory.Count > 0)
         {
             var category = allowanceCharge.TaxCategory[0];
             WithTaxCategory(c =>

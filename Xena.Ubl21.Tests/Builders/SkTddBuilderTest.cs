@@ -271,6 +271,28 @@ public sealed class SkTddBuilderTest
     }
 
     [TestMethod]
+    public void LineAllowanceTaxCategoryIsNotNeeded()
+    {
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/Allowance-example.xml"));
+        var line = invoice.InvoiceLine.First(l => l.AllowanceCharge.Count > 0);
+        line.AllowanceCharge[0].TaxCategory.Clear();
+        line.AllowanceCharge[0].TaxCategory.Add(new TaxCategoryType());
+        var builder = new SkTdd110DocumentLineBuilder("EUR").InitFromInvoiceLine(line);
+        var log = new TddBuildLog();
+        Assert.IsTrue(builder.IsEveryRequiredFieldSet(log), string.Join(Environment.NewLine, log.Messages));
+        Assert.IsNull(builder.Build()!.AllowanceCharge[0].TaxCategory.FirstOrDefault());
+    }
+
+    [TestMethod]
+    public void FailedPartCanBeBuiltAgain()
+    {
+        var builder = Header().WithReportedTransaction(_ => { });
+        Assert.IsNull(builder.Build());
+        var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));
+        AssertValid(builder.WithReportedTransaction(t => t.InitFromInvoice(invoice)).BuildOrThrow());
+    }
+
+    [TestMethod]
     public void TaxCurrencyEqualToDocumentCurrency()
     {
         var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));
