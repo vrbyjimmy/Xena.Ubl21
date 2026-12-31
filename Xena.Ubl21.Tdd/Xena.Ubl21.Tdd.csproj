@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>Jakub Vrbata</Authors>
+    <Copyright>Copyright 2026 Jakub Vrbata. Port of the Peppol TDD libraries of Philip Helger (phax).</Copyright>
+    <Description>The common part of the Peppol Tax Data Document (TDD) packages of Xena.Ubl21 (Xena.Ubl21.Tdd.Vida, .Sk, .Om, .Uae): rule sets that validate a TDD by its XML schema and its official Schematron rules (run by Xena.Schematron), and the result of a validation. A .NET port of the TDD libraries of phax.</Description>
+    <PackageTags>peppol;tdd;tax-data;ctc;vida;e-reporting;ubl;ubl21;schematron;validation</PackageTags>
+    <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/vrbyjimmy/Xena.Ubl21.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Xena.Ubl21\Xena.Ubl21.csproj" />
+    <PackageReference Include="Xena.Schematron" Version="1.0.0" />
+    <InternalsVisibleTo Include="Xena.Ubl21.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md;..\LICENSE;..\NOTICE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

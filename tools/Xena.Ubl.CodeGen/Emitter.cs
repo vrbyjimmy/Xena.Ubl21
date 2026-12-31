@@ -562,7 +562,10 @@ internal sealed class Emitter
         {
             L($"/// <summary>The document {document.XmlName.Name} ({SecurityElement.Escape(document.SchemaFile)}).</summary>");
             L($"public static readonly {R("UblDocumentType")}<{document.Type.FullName}> {document.XmlName.Name} =");
-            L($"    new(\"{document.XmlName.Name}\", \"{document.XmlName.Namespace}\", \"{string.Format(_config.DocumentSchemaPath, document.SchemaFile)}\", () => new {document.Type.FullName}());");
+            var imports = _config.DocumentImports.Count == 0
+                ? string.Empty
+                : $"[{string.Join(", ", _config.DocumentImports.Select(i => $"\"{i}\""))}], ";
+            L($"    new(\"{document.XmlName.Name}\", \"{document.XmlName.Namespace}\", \"{string.Format(_config.DocumentSchemaPath, Uri.EscapeDataString(document.SchemaFile))}\", {imports}() => new {document.Type.FullName}());");
             L();
         }
 
@@ -585,7 +588,7 @@ internal sealed class Emitter
         foreach (var document in documents)
         {
             L($"/// <summary>A new marshaller of the document {document.XmlName.Name}.</summary>");
-            L($"public static {R("UblMarshaller")}<{document.Type.FullName}> {document.XmlName.Name}() => new({prefix}DocumentTypes.{document.XmlName.Name}, {prefix}Schemas.Instance);");
+            L($"public static {R("UblMarshaller")}<{document.Type.FullName}> {document.XmlName.Name}() => new({prefix}DocumentTypes.{document.XmlName.Name}, {_config.SchemaProviderClass ?? prefix + "Schemas"}.Instance);");
             L();
         }
 

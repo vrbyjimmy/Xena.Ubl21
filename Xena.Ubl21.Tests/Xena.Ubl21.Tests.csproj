@@ -14,6 +14,10 @@
     <ProjectReference Include="..\Xena.Ubl21\Xena.Ubl21.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.CodeLists\Xena.Ubl21.CodeLists.csproj" />
     <ProjectReference Include="..\Xena.Ubl21.Examples\Xena.Ubl21.Examples.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Om\Xena.Ubl21.Tdd.Om.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Sk\Xena.Ubl21.Tdd.Sk.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Uae\Xena.Ubl21.Tdd.Uae.csproj" />
+    <ProjectReference Include="..\Xena.Ubl21.Tdd.Vida\Xena.Ubl21.Tdd.Vida.csproj" />
   </ItemGroup>
 
   <ItemGroup>

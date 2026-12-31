@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>Jakub Vrbata</Authors>
+    <Copyright>Copyright 2026 Jakub Vrbata. Port of peppol-vida, Copyright 2025-2026 Philip Helger. The TDD schema and rules: OpenPeppol AISBL.</Copyright>
+    <Description>The Peppol ViDA (VAT in the Digital Age) pilot Tax Data Document (TDD) in .NET: typed classes of the TDD 1.0.0 and 1.1.0 schemas, built on the UBL 2.1 classes of Xena.Ubl21, read and written with XML schema validation, a builder that makes the TDD of a UBL invoice or credit note, and validation by the official Schematron rules of OpenPeppol (bundled). A .NET port of phax peppol-vida. The OpenPeppol schema and rules inside keep their own terms (see NOTICE).</Description>
+    <PackageTags>peppol;tdd;vida;vat-in-the-digital-age;ctc;e-reporting;tax-data;ubl;ubl21;schematron</PackageTags>
+    <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/vrbyjimmy/Xena.Ubl21.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0 AND EUPL-1.2</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Xena.Ubl21.Tdd\Xena.Ubl21.Tdd.csproj" />
+    <InternalsVisibleTo Include="Xena.Ubl21.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the XML schema of the TDD, unchanged -->
+    <EmbeddedResource Include="Schemas\**\*.xsd" LogicalName="Xena.Ubl21.Tdd.Vida.Schemas/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- the official Schematron files, unchanged: Rules/<version>/<file> -->
+    <EmbeddedResource Include="Rules\**\*.sch" LogicalName="Xena.Ubl21.Tdd.Vida.Rules/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md;..\LICENSE;..\NOTICE;..\LICENSE-EUPL-1.2.txt" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>
