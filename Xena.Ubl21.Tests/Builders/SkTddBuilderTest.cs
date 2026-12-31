@@ -293,6 +293,17 @@ public sealed class SkTddBuilderTest
     }
 
     [TestMethod]
+    public void FailedPartReplacedByHand()
+    {
+        var line = new SkTdd110DocumentLineBuilder("EUR") { Id = "1", Quantity = 1, QuantityUnit = "H87", LineExtensionAmount = 100, PriceAmount = 100 };
+        line.WithItem(_ => { });
+        Assert.IsFalse(line.IsEveryRequiredFieldSet());
+        line.Item = new Xena.Ubl21.CommonAggregateComponents.ItemType { Name = new NameType("Good") };
+        var log = new TddBuildLog();
+        Assert.IsTrue(line.IsEveryRequiredFieldSet(log), string.Join(Environment.NewLine, log.Messages));
+    }
+
+    [TestMethod]
     public void TaxCurrencyEqualToDocumentCurrency()
     {
         var invoice = Ubl21Marshaller.Invoice().Read(Path.Combine(Phax, "invoice/good/base-example.xml"));

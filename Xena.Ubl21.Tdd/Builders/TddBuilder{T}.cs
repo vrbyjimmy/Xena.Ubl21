@@ -69,8 +69,9 @@ public abstract class TddBuilder<T>
     /// <param name="builder">The builder of the part.</param>
     /// <param name="configure">Sets the builder up.</param>
     /// <param name="slot">
-    /// The property that holds the part when there is one part of its kind (as the item of a line): building it again replaces a failed
-    /// one. <c>null</c> for a part added to a list (as a line), whose failure stays.
+    /// The public property that holds the part when there is one part of its kind (as the item of a line): a failed part counts while the
+    /// property is empty, so building it again or setting the property replaces it. <c>null</c> for a part added to a list (as a line),
+    /// whose failure stays: add the parts to a new builder then.
     /// </param>
     /// <param name="optional">
     /// Whether the part only adds information (a payment means, a billing reference, a commodity classification): one that can not be built
@@ -133,7 +134,8 @@ public abstract class TddBuilder<T>
     private bool CheckAll(TddBuildLog log)
     {
         var ok = Check(log);
-        var failed = _failedListParts + _failedSlots.Count;
+        // a failed part of a slot counts while its property is still empty (set later by hand or by building it again, it is there)
+        var failed = _failedListParts + _failedSlots.Count(slot => GetType().GetProperty(slot)?.GetValue(this) is null);
         if (failed > 0)
         {
             log.Error($"Error in {GetType().Name}: {failed} part(s) could not be built and were left out (see the messages logged when they were added)");
