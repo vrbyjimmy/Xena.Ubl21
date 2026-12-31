@@ -277,6 +277,19 @@ public sealed class UaeTddBuilderTest
         Assert.AreEqual(new PeppolParticipantId("iso6523-actorid-upis", "0088:abc"), PeppolParticipantId.Create("ISO6523-ACTORID-UPIS", "0088:ABC"));
     }
 
+    [TestMethod]
+    public void ParticipantNeedsSchemeAndIdentifier()
+    {
+        foreach (var value in new[] { "12345", ":12345", "0088:" })
+        {
+            var builder = Header(UaeTddDocumentTypeCode.Submit);
+            builder.ReportingParty = PeppolParticipantId.Create("abc-def-ghi", value);
+            var log = new TddBuildLog();
+            Assert.IsFalse(builder.IsEveryRequiredFieldSet(log), value);
+            Assert.IsTrue(log.Messages.Any(m => m.Text.Contains("must be of the form 'scheme:identifier'", StringComparison.Ordinal)), value);
+        }
+    }
+
     private static UaeTdd10Builder Header(UaeTddDocumentTypeCode code) => new()
     {
         DocumentTypeCode = code,

@@ -29,6 +29,13 @@ public static class TddBuilderChecks
             return false;
         }
 
+        // The TDD writes the part before the colon as the scheme and the rest as the identifier: both must be there.
+        if (string.IsNullOrEmpty(id.IdPart) || string.IsNullOrEmpty(id.SchemeIdPart))
+        {
+            log.Error($"{prefix}{field} identifier value '{id.Value}' must be of the form 'scheme:identifier'");
+            return false;
+        }
+
         if (requiredIcd is not null && id.SchemeIdPart != requiredIcd)
         {
             log.Error($"{prefix}{field} identifier value '{id.Value}' must use the {requiredIcd} identifier scheme");
