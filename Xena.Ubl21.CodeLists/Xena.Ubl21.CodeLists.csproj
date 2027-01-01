@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <Authors>Jakub Vrbata</Authors>
-    <Copyright>Copyright 2026 Jakub Vrbata. Port of ph-ubl, Copyright 2014-2026 Philip Helger. UBL code lists Copyright OASIS Open 2013.</Copyright>
+    <Copyright>Copyright 2026-2027 Jakub Vrbata. Port of ph-ubl, Copyright 2014-2026 Philip Helger. UBL code lists Copyright OASIS Open 2013.</Copyright>
     <Description>The 55 code lists of OASIS UBL 2.1 (currencies, countries, units of measure, payment means, MIME types, UN/LOCODE port codes…) for .NET: an enum per list and every column of every row. A .NET port of ph-ubl21-codelists. The OASIS schemas and code lists inside keep their own terms (see NOTICE).</Description>
     <PackageTags>ubl;ubl21;ubl-2.1;oasis;codelist;genericode;currency;unit-of-measure;unlocode;einvoice</PackageTags>
     <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>
