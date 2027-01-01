@@ -8,7 +8,7 @@
 
   <PropertyGroup>
     <Authors>Jakub Vrbata</Authors>
-    <Copyright>Copyright 2026 Jakub Vrbata. Port of ph-ubl, Copyright 2014-2026 Philip Helger. UBL schemas Copyright OASIS Open 2013.</Copyright>
+    <Copyright>Copyright 2026-2027 Jakub Vrbata. Port of ph-ubl, Copyright 2014-2026 Philip Helger. UBL schemas Copyright OASIS Open 2013.</Copyright>
     <Description>Read, write and validate all 65 OASIS UBL 2.1 documents (Invoice, CreditNote, Order, DespatchAdvice, Catalogue…) in .NET: typed classes generated from the official schemas, with the UBL signature extension, XML Signature and XAdES, and XSD validation on read and write. A .NET port of ph-ubl. The OASIS schemas and code lists inside keep their own terms (see NOTICE).</Description>
     <PackageTags>ubl;ubl21;ubl-2.1;oasis;einvoice;e-invoicing;invoice;peppol;xml;xsd;en16931</PackageTags>
     <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>

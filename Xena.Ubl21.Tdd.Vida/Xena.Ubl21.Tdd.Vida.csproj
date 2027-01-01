@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <Authors>Jakub Vrbata</Authors>
-    <Copyright>Copyright 2026 Jakub Vrbata. Port of peppol-vida, Copyright 2025-2026 Philip Helger. The TDD schema and rules: OpenPeppol AISBL.</Copyright>
+    <Copyright>Copyright 2026-2027 Jakub Vrbata. Port of peppol-vida, Copyright 2025-2026 Philip Helger. The TDD schema and rules: OpenPeppol AISBL.</Copyright>
     <Description>The Peppol ViDA (VAT in the Digital Age) pilot Tax Data Document (TDD) in .NET: typed classes of the TDD 1.0.0 and 1.1.0 schemas, built on the UBL 2.1 classes of Xena.Ubl21, read and written with XML schema validation, a builder that makes the ViDA pilot TDD 1.1.0 of a UBL invoice or credit note, and validation by the official Schematron rules of OpenPeppol (bundled). A .NET port of phax peppol-vida. The OpenPeppol schema and rules inside keep their own terms (see NOTICE).</Description>
     <PackageTags>peppol;tdd;vida;vat-in-the-digital-age;ctc;e-reporting;tax-data;ubl;ubl21;schematron</PackageTags>
     <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>

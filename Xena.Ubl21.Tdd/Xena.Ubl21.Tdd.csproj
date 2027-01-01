@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <Authors>Jakub Vrbata</Authors>
-    <Copyright>Copyright 2026 Jakub Vrbata. Port of the Peppol TDD libraries of Philip Helger (phax).</Copyright>
+    <Copyright>Copyright 2026-2027 Jakub Vrbata. Port of the Peppol TDD libraries of Philip Helger (phax).</Copyright>
     <Description>The common part of the Peppol Tax Data Document (TDD) packages of Xena.Ubl21 (Xena.Ubl21.Tdd.Vida, .Sk, .Om, .Uae): the base of the TDD builders (build log, Peppol participant identifiers, builders of the UBL parts of a reported document), rule sets that validate a TDD by its XML schema and its official Schematron rules (run by Xena.Schematron), and the result of a validation. A .NET port of the TDD libraries of phax.</Description>
     <PackageTags>peppol;tdd;tax-data;ctc;vida;e-reporting;ubl;ubl21;schematron;validation</PackageTags>
     <PackageProjectUrl>https://github.com/vrbyjimmy/Xena.Ubl21</PackageProjectUrl>
